@@ -3,8 +3,11 @@
 Instructions for any coding agent working in this repository. Humans: start with
 [README.md](README.md).
 
-> **Template.** Sections marked _TODO_ are filled in when the project starts (the first
-> `/spec` is a good moment). Everything else is the Factory's way of working and applies as is.
+> **Template.** Sections marked _TODO_ are filled in with the owner: `/setup` does the project
+> (and the stack and commands, if there is already code), the first `/spec` chooses the stack
+> of a new project and the first `/build` writes it with its commands, and the first `/deploy`
+> does Publishing. Domain rules, known pitfalls and known gaps grow as the project does.
+> Everything else is the Factory's way of working and applies as is.
 
 ## Project in one paragraph
 _TODO: what the product is, who it is for, what environment it runs in (sandbox / test data

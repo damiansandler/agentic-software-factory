@@ -7,6 +7,9 @@ Talk to me in the owner language and at the owner profile (CLAUDE.md). Write eve
 - The feature is the folder I name, or else the highest-numbered folder in `specs/`.
   If its `spec.md` doesn't exist or doesn't say "Status: approved", stop and tell me.
 - Read CLAUDE.md, AGENTS.md, ARCHITECTURE.md, the spec and whatever you need from docs/.
+- If "Stack" or "Commands" in AGENTS.md are still _TODO_ (the first build of a new project),
+  fill them in from the stack the spec chose, and add the stack's usual ignores to
+  `.gitignore`.
 - Make sure `.claude/test-command` holds the project's test command (see AGENTS.md →
   Commands). If it's missing, create it.
 - Create the `build/<short-name>` branch from main.

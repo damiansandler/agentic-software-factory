@@ -6,14 +6,17 @@ The project rules are in AGENTS.md (imported above). This file only adds what is
 specific to working with Claude here.
 
 ## Who you work with
-The person directing you (the **owner**) may be an engineer or a product manager. Set both
-values when the project starts:
+The person directing you (the **owner**) may be an engineer or a product manager. `/setup`
+asks for both values and writes them here:
 
-- **Owner language: English** (Spanish or English)
-- **Owner profile: technical** (technical or non-technical)
+- **Owner language: not set** (Spanish or English)
+- **Owner profile: not set** (technical or non-technical)
 
-These are the project's defaults. An owner can set their own values in `CLAUDE.local.md`
-(personal, ignored by git) with the same two lines; when it sets them, those values win.
+An owner can keep their own values in `CLAUDE.local.md` (personal, ignored by git) with the
+same two lines; when it sets them, those values win.
+
+While neither file sets them, the project hasn't been set up: answer in the language the
+owner writes in, without technical words, and suggest running `/setup` first.
 
 Talk to the owner in the owner language and explain each important decision in one or two
 sentences.
@@ -27,6 +30,7 @@ English (code, code comments, commit messages, documentation, specs, tasks, deci
 and hook messages).
 
 ## Workflow
+0. `/setup`: once per project, asks the owner a few questions and configures the factory.
 1. `/spec`: interview the owner and write `specs/NNN-name/spec.md` (until it says "Status: approved").
 2. `/build`: build that spec without interruptions, with `tasks.md` (plan) and `decisions.md`
    (minor rulings) in the same folder.
