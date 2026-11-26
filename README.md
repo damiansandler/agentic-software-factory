@@ -1,28 +1,48 @@
-# softwarefactory
+# Agentic Software Factory
 
-A reusable **Agentic Development Lifecycle (ADLC)** for Claude Code: a way to take software from
-idea to production faster, with AI agents doing the work and a person making the decisions.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Built for Claude Code](https://img.shields.io/badge/built%20for-Claude%20Code-d97757.svg)](https://docs.claude.com/en/docs/claude-code/overview)
+[![GitHub template](https://img.shields.io/badge/GitHub-template-2ea44f.svg)](https://github.com/damiansandler/agentic-software-factory/generate)
+
+Take software from idea to production with AI agents doing the work and you making the
+decisions. A ready-to-use **Agentic Development Lifecycle (ADLC)** for Claude Code.
 
 Agents interview you, write the spec and a clickable prototype, build with tests first, try to
-break their own work, debug to the root cause and publish. You own the problem, the priorities,
-the acceptance criteria and the release. It works the same whether you are an engineer or a
-product manager: the agents adapt how technical they are to you.
+break their own work, debug to the root cause and publish. You approve at three moments: the
+spec, the result and the release. It works whether you program or not: the agents talk to you
+in your language and at your level. Any product, any stack, any host.
 
-It's stack-agnostic: no product, no stack, no provider. Each project defines its own
-technology, test command and deployment.
+## Quick start
+**You need:**
+- **To start:** [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and a
+  GitHub account.
+- **To build and test:** whatever your project runs on (for example Node.js or Python). The
+  agent tells you what's missing and can install it for you.
+- **To publish online:** an account on a hosting service (for example Vercel, Netlify or
+  Render). The agent asks you about it the first time you run `/deploy`.
 
-## Why it exists
-- **Faster from idea to production.** Writing the spec, planning, coding, testing, reviewing
-  and documenting are all work agents can do today. What they need is an order to do it in
-  and checks that make the result trustworthy. That's what this lifecycle gives them.
-- **A lifecycle, not a prompt.** Ad hoc prompting can produce code quickly, but it tends to
-  leave gaps in the spec, the tests and the record of why. Here every change follows the same
-  path, spec → build with tests → adversarial review → publish, with a person deciding at
-  each gate.
-- **For engineers and product managers alike.** A product manager can take an idea to a
-  tested, published feature without writing code. An engineer gets the spec, the tests and
-  the docs that usually get skipped, and spends their time on the decisions and the review
-  instead of the typing.
+**Three steps:**
+1. Click **Use this template → Create a new repository** at the top of this page. This makes
+   your own copy on GitHub.
+2. Open your new repository in Claude Code: on the web at
+   [claude.ai/code](https://claude.ai/code) pick it from the list, or on your computer
+   download it (`git clone <its address>`) and open that folder in Claude Code.
+3. Type `/setup`. It asks you a few questions, one at a time (your language, whether you
+   program, what the project is) and configures everything else.
+
+**Already have a project?** Open it in Claude Code and ask: _"Copy the files of
+https://github.com/damiansandler/agentic-software-factory into this project, except its .git
+folder"_. Then type `/setup` (if Claude Code doesn't recognize it yet, reopen the project). It
+merges back any file of yours that the copy overwrote.
+
+**Then, every day** (replace the text in `< >` with your own words):
+
+```text
+/spec <feature or problem>   → interview + prototype → a spec for you to approve
+/build                       → plan, tests first, code, self-review
+/debug <symptom or error>    → root cause, fix, regression test
+/deploy                      → check, merge, publish, confirm it's online
+```
 
 ## The loop at a glance
 Agents work between the gates. A person decides at each gate.
@@ -60,31 +80,18 @@ the cause with a regression test, then you try the fix and ask for `/deploy` lik
 | 2 · Try it | You | Follow the "How to test it" steps `/build` hands over, one per acceptance criterion. Engineers usually review the branch's diff here too. |
 | 3 · Publish | You | Ask for `/deploy`. Workflow rule: agents don't merge into `main` or publish without that request. |
 
-## Quick start
-**You need:** Claude Code, a git repository for the project, and the project's own runtime and
-test tooling. Publishing also needs a hosting setup you're authorized to deploy to.
-
-1. Copy everything in this repository (including `.claude/`) into the project's root, except
-   this `README.md`: rename `README.template.md` to `README.md` instead, so the project gets
-   its own README. If the project already has some of these files, review them before
-   overwriting.
-2. In `CLAUDE.md`, set the **owner language** (Spanish or English) and the **owner profile**
-   (technical or non-technical).
-3. Open Claude Code there and run `/spec` with the first feature. It fills in the _TODO_
-   sections of `AGENTS.md` (project, stack, commands) with you as part of the interview.
-4. Put the project's test command in `.claude/test-command` (the first `/build` does it if
-   you don't), and add the stack's ignores to `.gitignore`.
-5. Before the first `/deploy`, fill in **Publishing** in `AGENTS.md`: host, online check and
-   the names of the secret variables.
-
-Everyday commands:
-
-```text
-/spec <feature or problem>
-/build
-/debug <symptom or error>
-/deploy
-```
+## Why it exists
+- **Faster from idea to production.** Writing the spec, planning, coding, testing, reviewing
+  and documenting are all work agents can do today. What they need is an order to do it in
+  and checks that make the result trustworthy. That's what this lifecycle gives them.
+- **A lifecycle, not a prompt.** Ad hoc prompting can produce code quickly, but it tends to
+  leave gaps in the spec, the tests and the record of why. Here every change follows the same
+  path, spec → build with tests → adversarial review → publish, with a person deciding at
+  each gate.
+- **For engineers and product managers alike.** A product manager can take an idea to a
+  tested, published feature without writing code. An engineer gets the spec, the tests and
+  the docs that usually get skipped, and spends their time on the decisions and the review
+  instead of the typing.
 
 ## Who does what
 | | Does | Never does |
@@ -174,10 +181,43 @@ evidence is missing.
 - **The way of working improves like code.** A better rule or command is a change to this
   repository, reviewed and versioned like any other.
 
+## Structure
+
+```text
+├── README.md                  ← this page (/setup replaces it with your project's own)
+├── CLAUDE.md                  ← how the agent talks to you: your language and your level
+├── AGENTS.md                  ← rules for any agent: project, stack, commands, hard rules
+├── ARCHITECTURE.md            ← how the system works (kept up to date by /build)
+├── LICENSE                    ← MIT (/setup asks which license your project uses)
+├── .env.example               ← names of the secret settings, never their values
+├── .claude/
+│   ├── commands/              ← /setup, /spec, /build, /debug, /deploy
+│   ├── agents/refuter.md      ← the reviewer that tries to break every task
+│   ├── hooks/stop-tests.sh    ← blocks finishing a build with failing tests
+│   ├── test-command           ← the project's test command, used by the hook
+│   └── settings.json          ← permissions: blocks reading secrets and force pushes
+├── docs/
+│   ├── status.md              ← what's done and what's pending
+│   ├── business.md            ← product, users, business rules, glossary
+│   ├── adr/                   ← one file per durable decision, with the why
+│   ├── providers/             ← one file per external service
+│   └── runbooks/              ← what to do when something breaks
+└── specs/
+    └── NNN-feature-name/      ← one folder per feature
+        ├── spec.md            ← what to build, with numbered criteria (AC-01…)
+        ├── prototype/         ← clickable prototype, when there are screens
+        ├── tasks.md           ← the build plan
+        └── decisions.md       ← small rulings taken during the build
+```
+
+Each feature flows one way: `spec.md` → `tasks.md` → tests and code → you try it →
+`/deploy`. If the requirements change, the spec changes first and is approved again.
+
 ## What's inside
 | Piece | File | What it does |
 |---|---|---|
-| Rules for the agent | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | How to talk to you (your language, your technical level), the workflow, the hard rules. `AGENTS.md` is a template with _TODO_ sections for the project. |
+| Rules for the agent | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | How to talk to you (your language, your technical level), the workflow, the hard rules. `AGENTS.md` has _TODO_ sections that `/setup` and the first `/spec`, `/build` and `/deploy` fill in with you. |
+| `/setup` | [`.claude/commands/setup.md`](.claude/commands/setup.md) | Once per project: asks your language, your level and what the project is, and configures the rest. |
 | `/spec` | [`.claude/commands/spec.md`](.claude/commands/spec.md) | Interviews you one question at a time, builds a clickable prototype if there are screens, and writes `specs/NNN-name/spec.md` with numbered criteria until you approve it. |
 | `/build` | [`.claude/commands/build.md`](.claude/commands/build.md) | Builds an approved spec without pauses: plan in `tasks.md`, test first, one commit per task, minor rulings in `decisions.md`. |
 | `/debug` | [`.claude/commands/debug.md`](.claude/commands/debug.md) | From a symptom to the root cause, with a regression test. |
@@ -185,7 +225,7 @@ evidence is missing.
 | `refuter` | [`.claude/agents/refuter.md`](.claude/agents/refuter.md) | Sub-agent that tries to prove each task does NOT meet its criteria or breaks a hard rule. |
 | Tests hook | [`.claude/hooks/stop-tests.sh`](.claude/hooks/stop-tests.sh), `.claude/test-command` | While `/build` runs, Claude Code can't finish with failing tests. |
 | Permissions | [`.claude/settings.json`](.claude/settings.json) | Blocks the common ways to read env files with secrets, force push and delete folders recursively. Pattern-based: not every variant. |
-| Documentation skeleton | `README.template.md`, `ARCHITECTURE.md`, `docs/`, `specs/` | Where each kind of knowledge lives: ADRs, providers, runbooks, status, business, specs. |
+| Documentation skeleton | `ARCHITECTURE.md`, `docs/`, `specs/` | Where each kind of knowledge lives: ADRs, providers, runbooks, status, business, specs. |
 
 ## Safety and limits
 - **It's a way of working, not a security boundary.** The gates and "never" rules are
@@ -199,7 +239,16 @@ evidence is missing.
 
 ## Conventions
 - The agent talks to the owner (whoever directs the work) in the **owner language** and at the
-  **owner profile** set in `CLAUDE.md`.
+  **owner profile** that `/setup` writes in `CLAUDE.md`. Someone else on the team can keep
+  their own in `CLAUDE.local.md`, which isn't committed.
 - Everything written to the repository is in English: code, code comments, commits,
   documentation, specs.
 - One folder per feature in `specs/`, one file per durable decision in `docs/adr/`.
+
+## Contributing
+Issues and pull requests are welcome. A change to a command, a rule or the hook is a change
+to the way of working: say in the pull request which problem it solves and how you tried it
+on a real project.
+
+## License
+[MIT](LICENSE)

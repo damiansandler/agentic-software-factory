@@ -3,9 +3,15 @@ description: Understand what to build and write the feature spec (with a visual 
 ---
 Talk to me in the owner language and at the owner profile (CLAUDE.md).
 
+If the owner language and profile are still "not set" (neither CLAUDE.md nor CLAUDE.local.md
+sets them), the project hasn't been set up: tell me in one sentence, follow
+`.claude/commands/setup.md` first, then continue here.
+
 Read AGENTS.md, ARCHITECTURE.md, docs/business.md, docs/providers/ and the ADRs in docs/adr/.
-If AGENTS.md still has _TODO_ sections that this feature needs (project, stack, commands),
-fill them in with me first.
+If "Stack" in AGENTS.md is still _TODO_ (a new project with no code yet), the stack is one
+more decision of this interview: include it in the solution directions, with its trade-offs
+in plain words, and write my choice in the spec's technical notes. The first `/build` writes
+it into AGENTS.md.
 
 Create the feature folder `specs/NNN-short-name/`, where NNN is the next number after the
 highest one in `specs/` (for example `003-export-to-csv`). Everything for this feature
