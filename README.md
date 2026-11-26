@@ -12,7 +12,7 @@ break their own work, debug to the root cause and publish. You approve at three 
 spec, the result and the release. It works whether you program or not: the agents talk to you
 in your language and at your level. Any product, any stack, any host.
 
-## The loop at a glance
+## How it works
 Agents work between the gates. A person decides at each gate.
 
 ```mermaid
@@ -57,7 +57,7 @@ Who does what, across the whole loop:
 | **You** (engineer or product manager) | Bring the problem, choose between the options the agent lays out, approve the spec, try the result (and review the code, if you want to), decide when to publish. | Have to write the spec, the tests or the docs by hand. |
 | **Agents** | Write the spec, the prototype, the plan, the tests, the code and the docs. Verify every criterion and try to break their own work before showing it. Log every judgment call. Talk to you in your language and at your level: technical with an engineer, plain words with someone who doesn't program. | Build an unapproved spec, merge into `main` or publish on their own, set priorities, or hide a failure. |
 
-## Why it exists
+## Why use it
 - **Faster from idea to production.** Writing the spec, planning, coding, testing, reviewing
   and documenting are all work agents can do today. What they need is an order to do it in
   and checks that make the result trustworthy. That's what this lifecycle gives them.
@@ -70,7 +70,7 @@ Who does what, across the whole loop:
   the docs that usually get skipped, and spends their time on the decisions and the review
   instead of the typing.
 
-## Quick start
+## Get started
 **You need:**
 - **To start:** [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and a
   GitHub account.
@@ -102,94 +102,9 @@ merges back any file of yours that the copy overwrote.
 /deploy                      → check, merge, publish, confirm it's online
 ```
 
-## One contract, end to end
-The approved acceptance criteria are numbered (AC-01, AC-02…) and the same list is used at
-every step:
+## What you get
 
-1. `/spec` writes them in product language and you approve them.
-2. `/build` turns each one into a test that fails first, named after its AC ID, then writes
-   the code that makes it pass.
-3. The `refuter` sub-agent tries to prove each one is NOT met.
-4. You try the same list, by AC ID, in "How to test it".
-5. When something breaks later, `/debug` adds a regression test for the reproduced failure.
-
-Agents never reword a criterion on the way. If the requirements change, the spec is updated
-and approved again.
-
-An illustrative example of one criterion through the loop:
-
-| Step | AC-01 · The accountant downloads the selected month's orders |
-|---|---|
-| Spec | A spreadsheet with only the orders of the month you pick. |
-| Build | A failing test for the month filter, then the code that makes it pass. |
-| Refuter | Tries the first and last day of the month, time zones, and orders from the next month. |
-| You | Pick a month, download the file and compare it with the orders you expect. |
-| Debug | If a month boundary fails later, reproduce it and add a regression test for that case. |
-
-## `/spec` in practice
-A conversation, not a form: one question at a time. With someone who doesn't program it never
-uses a technical word. An illustrative example:
-
-> **You:** /spec I want customers to be able to download their orders.
->
-> **Agent:** Before anything else, the problem: who needs the download, and what do they do
-> with it afterwards?
->
-> **You:** Our accountant. She copies everything into a spreadsheet every month.
->
-> **Agent:** Then the goal is to save her that copying. Three ways: (a) a spreadsheet file with
-> the month's orders, (b) an automatic email on the 1st of every month, (c) a direct
-> connection to her accounting software. (a) is the fastest to have; (c) saves her the most
-> work but depends on which software she uses. Which one is closest?
->
-> **You:** (a).
->
-> **Agent:** Two edge cases, then I'll draft the spec: orders that were refunded, do they go
-> in the file? And if a month has thousands of orders, is it fine for the download to take a
-> few seconds?
-
-A few minutes later: `specs/004-download-orders/spec.md` with the problem, the flow, the
-rules, the edge cases and the numbered acceptance criteria, plus a clickable prototype,
-waiting for "approved".
-
-## `/debug`: when something breaks
-At any point, give it the symptom (an error, a screenshot, "it does X instead of Y").
-
-1. **Reproduce:** make it fail on demand. Not being able to is already a finding.
-2. **Isolate:** shrink it to the smallest failing case, ideally a failing test.
-3. **Name the cause:** one sentence, with the exact line as evidence, even when the cause is in
-   a different part of the system than the symptom.
-4. **Fix and guard:** write a test that fails because of the cause, fix the cause, and look for
-   the same bug elsewhere. Then you try the fix and, when you're happy, ask for `/deploy`.
-
-It never masks a symptom: no longer timeouts, extra retries or looser checks to make an error
-go away. And it doesn't guess: if it can't find the cause, it says what it tried and what
-evidence is missing.
-
-## Principles
-- **Agents propose, you decide.** Approving a spec, accepting the result and publishing are
-  always yours.
-- **Nothing is trusted until someone tried to break it.** First the `refuter`, then you.
-- **A criterion without a test isn't done.** Each one starts as a failing test. If the
-  behavior grew and the tests didn't, that's a warning, not a pass.
-- **Small doubts don't stop the build.** Minor ones are decided and logged in `decisions.md`.
-  The build only stops to ask for irreversible or destructive actions, anything touching
-  secrets, auth, permissions or money beyond the spec, effects outside its branch, or a spec
-  too inconsistent to follow.
-- **Every feature has one home.** One folder per feature (`specs/NNN-name/`) holds the spec,
-  the prototype, the plan and the decisions. Decisions that outlive a feature get their own
-  file in `docs/adr/`.
-- **Your language in the conversation, English in the files.** The agent talks to you in the
-  language and at the level `/setup` wrote in `CLAUDE.md` (a teammate can keep their own in
-  `CLAUDE.local.md`, which isn't committed). Code, commits, docs and specs are always in
-  English.
-- **Code says what the system does; the spec says what it should do.** When docs and code
-  disagree, the docs are fixed. When code and an approved spec disagree, someone investigates:
-  either the code is fixed or the spec is changed with your approval.
-- **The way of working improves like code.** A better rule or command is a change to this
-  repository, reviewed and versioned like any other.
-
-## Structure
+### Folder structure
 
 ```text
 ├── README.md                  ← this page (/setup replaces it with your project's own)
@@ -221,7 +136,8 @@ evidence is missing.
 Each feature flows one way: `spec.md` → `tasks.md` → tests and code → you try it →
 `/deploy`. If the requirements change, the spec changes first and is approved again.
 
-## What's inside
+### Each piece
+
 | Piece | File | What it does |
 |---|---|---|
 | Rules for the agent | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | How to talk to you (your language, your technical level), the workflow, the hard rules. `AGENTS.md` has _TODO_ sections that `/setup` and the first `/spec`, `/build` and `/deploy` fill in with you. |
@@ -235,6 +151,75 @@ Each feature flows one way: `spec.md` → `tasks.md` → tests and code → you 
 | Permissions | [`.claude/settings.json`](.claude/settings.json) | Blocks the common ways to read env files with secrets, force push and delete folders recursively. Pattern-based: not every variant. |
 | Documentation skeleton | `ARCHITECTURE.md`, `docs/`, `specs/` | Where each kind of knowledge lives: ADRs, providers, runbooks, status, business, specs. |
 
+## Examples
+
+### One criterion, from spec to release
+
+The approved acceptance criteria are numbered (AC-01, AC-02…) and the same list is used at
+every step:
+
+1. `/spec` writes them in product language and you approve them.
+2. `/build` turns each one into a test that fails first, named after its AC ID, then writes
+   the code that makes it pass.
+3. The `refuter` sub-agent tries to prove each one is NOT met.
+4. You try the same list, by AC ID, in "How to test it".
+5. When something breaks later, `/debug` adds a regression test for the reproduced failure.
+
+Agents never reword a criterion on the way. If the requirements change, the spec is updated
+and approved again.
+
+An illustrative example of one criterion through the loop:
+
+| Step | AC-01 · The accountant downloads the selected month's orders |
+|---|---|
+| Spec | A spreadsheet with only the orders of the month you pick. |
+| Build | A failing test for the month filter, then the code that makes it pass. |
+| Refuter | Tries the first and last day of the month, time zones, and orders from the next month. |
+| You | Pick a month, download the file and compare it with the orders you expect. |
+| Debug | If a month boundary fails later, reproduce it and add a regression test for that case. |
+
+### A `/spec` interview
+
+A conversation, not a form: one question at a time. With someone who doesn't program it never
+uses a technical word. An illustrative example:
+
+> **You:** /spec I want customers to be able to download their orders.
+>
+> **Agent:** Before anything else, the problem: who needs the download, and what do they do
+> with it afterwards?
+>
+> **You:** Our accountant. She copies everything into a spreadsheet every month.
+>
+> **Agent:** Then the goal is to save her that copying. Three ways: (a) a spreadsheet file with
+> the month's orders, (b) an automatic email on the 1st of every month, (c) a direct
+> connection to her accounting software. (a) is the fastest to have; (c) saves her the most
+> work but depends on which software she uses. Which one is closest?
+>
+> **You:** (a).
+>
+> **Agent:** Two edge cases, then I'll draft the spec: orders that were refunded, do they go
+> in the file? And if a month has thousands of orders, is it fine for the download to take a
+> few seconds?
+
+A few minutes later: `specs/004-download-orders/spec.md` with the problem, the flow, the
+rules, the edge cases and the numbered acceptance criteria, plus a clickable prototype,
+waiting for "approved".
+
+### Fixing a bug with `/debug`
+
+At any point, give it the symptom (an error, a screenshot, "it does X instead of Y").
+
+1. **Reproduce:** make it fail on demand. Not being able to is already a finding.
+2. **Isolate:** shrink it to the smallest failing case, ideally a failing test.
+3. **Name the cause:** one sentence, with the exact line as evidence, even when the cause is in
+   a different part of the system than the symptom.
+4. **Fix and guard:** write a test that fails because of the cause, fix the cause, and look for
+   the same bug elsewhere. Then you try the fix and, when you're happy, ask for `/deploy`.
+
+It never masks a symptom: no longer timeouts, extra retries or looser checks to make an error
+go away. And it doesn't guess: if it can't find the cause, it says what it tried and what
+evidence is missing.
+
 ## Safety and limits
 - **It's a way of working, not a security boundary.** The gates and "never" rules are
   instructions agents follow; the hook and the permissions are the only parts Claude Code
@@ -244,6 +229,29 @@ Each feature flows one way: `spec.md` → `tasks.md` → tests and code → you 
   tests on every push, and deployment permissions limited to the people who should have them.
 - **Tests and review raise confidence; they don't prove correctness.** High-risk changes
   (money, security, personal data) still deserve a human review of the code.
+
+## Design principles
+- **Agents propose, you decide.** Approving a spec, accepting the result and publishing are
+  always yours.
+- **Nothing is trusted until someone tried to break it.** First the `refuter`, then you.
+- **A criterion without a test isn't done.** Each one starts as a failing test. If the
+  behavior grew and the tests didn't, that's a warning, not a pass.
+- **Small doubts don't stop the build.** Minor ones are decided and logged in `decisions.md`.
+  The build only stops to ask for irreversible or destructive actions, anything touching
+  secrets, auth, permissions or money beyond the spec, effects outside its branch, or a spec
+  too inconsistent to follow.
+- **Every feature has one home.** One folder per feature (`specs/NNN-name/`) holds the spec,
+  the prototype, the plan and the decisions. Decisions that outlive a feature get their own
+  file in `docs/adr/`.
+- **Your language in the conversation, English in the files.** The agent talks to you in the
+  language and at the level `/setup` wrote in `CLAUDE.md` (a teammate can keep their own in
+  `CLAUDE.local.md`, which isn't committed). Code, commits, docs and specs are always in
+  English.
+- **Code says what the system does; the spec says what it should do.** When docs and code
+  disagree, the docs are fixed. When code and an approved spec disagree, someone investigates:
+  either the code is fixed or the spec is changed with your approval.
+- **The way of working improves like code.** A better rule or command is a change to this
+  repository, reviewed and versioned like any other.
 
 ## Contributing
 Issues and pull requests are welcome. A change to a command, a rule or the hook is a change
