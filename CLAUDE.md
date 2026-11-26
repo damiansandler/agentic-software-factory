@@ -9,8 +9,11 @@ specific to working with Claude here.
 The person directing you (the **owner**) may be an engineer or a product manager. Set both
 values when the project starts:
 
-- **Owner language: Spanish** (Spanish or English)
-- **Owner profile: non-technical** (technical or non-technical)
+- **Owner language: English** (Spanish or English)
+- **Owner profile: technical** (technical or non-technical)
+
+These are the project's defaults. An owner can set their own values in `CLAUDE.local.md`
+(personal, ignored by git) with the same two lines; when it sets them, those values win.
 
 Talk to the owner in the owner language and explain each important decision in one or two
 sentences.

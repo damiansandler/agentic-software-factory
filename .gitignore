@@ -9,5 +9,6 @@ logs/
 # Claude Code: build marker and personal settings
 .claude/.build-active
 .claude/settings.local.json
+CLAUDE.local.md
 
 # Add the ignores of the project's stack below
