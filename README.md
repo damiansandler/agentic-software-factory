@@ -1,4 +1,8 @@
-# softwarefactory
+# Software Factory
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Built for Claude Code](https://img.shields.io/badge/built%20for-Claude%20Code-d97757.svg)](https://docs.claude.com/en/docs/claude-code/overview)
+[![GitHub template](https://img.shields.io/badge/GitHub-template-2ea44f.svg)](https://github.com/damiansandler/software-factory/generate)
 
 A reusable **Agentic Development Lifecycle (ADLC)** for Claude Code: a way to take software from
 idea to production faster, with AI agents doing the work and a person making the decisions.
@@ -64,12 +68,17 @@ the cause with a regression test, then you try the fix and ask for `/deploy` lik
 **You need:** Claude Code, a git repository for the project, and the project's own runtime and
 test tooling. Publishing also needs a hosting setup you're authorized to deploy to.
 
-1. Copy everything in this repository (including `.claude/`) into the project's root, except
-   this `README.md`: rename `README.template.md` to `README.md` instead, so the project gets
-   its own README. If the project already has some of these files, review them before
-   overwriting.
+1. Get the files:
+   - **New project:** click **Use this template → Create a new repository** at the top of
+     this page.
+   - **Existing project:** copy everything in this repository (including `.claude/`) into
+     its root. If it already has some of these files, review them before overwriting.
+
+   Then rename `README.template.md` to `README.md` (replacing this one), so the project gets
+   its own README, and replace or remove `LICENSE` to suit your project.
 2. In `CLAUDE.md`, set the **owner language** (Spanish or English) and the **owner profile**
-   (technical or non-technical).
+   (technical or non-technical). The defaults are English and technical. To use your own
+   values without committing them, put the same two lines in `CLAUDE.local.md`.
 3. Open Claude Code there and run `/spec` with the first feature. It fills in the _TODO_
    sections of `AGENTS.md` (project, stack, commands) with you as part of the interview.
 4. Put the project's test command in `.claude/test-command` (the first `/build` does it if
@@ -199,7 +208,15 @@ evidence is missing.
 
 ## Conventions
 - The agent talks to the owner (whoever directs the work) in the **owner language** and at the
-  **owner profile** set in `CLAUDE.md`.
+  **owner profile** set in `CLAUDE.md`, or in the owner's own `CLAUDE.local.md`.
 - Everything written to the repository is in English: code, code comments, commits,
   documentation, specs.
 - One folder per feature in `specs/`, one file per durable decision in `docs/adr/`.
+
+## Contributing
+Issues and pull requests are welcome. A change to a command, a rule or the hook is a change
+to the way of working: say in the pull request which problem it solves and how you tried it
+on a real project.
+
+## License
+[MIT](LICENSE)

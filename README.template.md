@@ -11,5 +11,5 @@ _The commands to install, configure (see `.env.example`) and start it. Kept up t
 - Product and business rules: [docs/business.md](docs/business.md)
 - Rules for coding agents: [AGENTS.md](AGENTS.md)
 
-Built with [softwarefactory](https://github.com/damiansandler/softwarefactory), an Agentic
+Built with [Software Factory](https://github.com/damiansandler/software-factory), an Agentic
 Development Lifecycle for Claude Code.
