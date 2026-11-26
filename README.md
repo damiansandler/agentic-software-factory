@@ -12,6 +12,64 @@ break their own work, debug to the root cause and publish. You approve at three 
 spec, the result and the release. It works whether you program or not: the agents talk to you
 in your language and at your level. Any product, any stack, any host.
 
+## The loop at a glance
+Agents work between the gates. A person decides at each gate.
+
+```mermaid
+flowchart LR
+    subgraph PLAN
+        spec["/spec<br/>interview + prototype<br/>→ spec.md"]
+        g1{{"Gate 1 · you<br/>say 'approved'"}}
+    end
+    subgraph BUILD
+        build["/build<br/>plan, failing tests,<br/>code, refuter"]
+        g2{{"Gate 2 · you<br/>try 'How to test it'"}}
+    end
+    subgraph SHIP
+        g3{{"Gate 3 · you<br/>ask for /deploy"}}
+        deploy["/deploy<br/>check, secret scan,<br/>merge, online check"]
+    end
+    spec --> g1 --> build --> g2 --> g3 --> deploy
+    debug["/debug<br/>root cause + regression test"]
+    debug -.-> g2
+
+    classDef agent fill:#5ec4a0,stroke:#2f8f6c,color:#0b2a20
+    classDef gate fill:#1f2a5c,stroke:#1f2a5c,color:#ffffff
+    class spec,build,deploy,debug agent
+    class g1,g2,g3 gate
+```
+
+Green: agents do the work. Dark blue: you decide. `/debug` can be called at any point: it fixes
+the cause with a regression test, then you try the fix and ask for `/deploy` like any other change.
+
+The three gates are always yours:
+
+| Gate | What passes it |
+|---|---|
+| 1 · Spec | Say "approved" (or "aprobado") on `spec.md`. Workflow rule: agents don't build from an unapproved spec. |
+| 2 · Try it | Follow the "How to test it" steps `/build` hands over, one per acceptance criterion. Engineers usually review the branch's diff here too. |
+| 3 · Publish | Ask for `/deploy`. Workflow rule: agents don't merge into `main` or publish without that request. |
+
+Who does what, across the whole loop:
+
+| | Does | Never does |
+|---|---|---|
+| **You** (engineer or product manager) | Bring the problem, choose between the options the agent lays out, approve the spec, try the result (and review the code, if you want to), decide when to publish. | Have to write the spec, the tests or the docs by hand. |
+| **Agents** | Write the spec, the prototype, the plan, the tests, the code and the docs. Verify every criterion and try to break their own work before showing it. Log every judgment call. Talk to you in your language and at your level: technical with an engineer, plain words with someone who doesn't program. | Build an unapproved spec, merge into `main` or publish on their own, set priorities, or hide a failure. |
+
+## Why it exists
+- **Faster from idea to production.** Writing the spec, planning, coding, testing, reviewing
+  and documenting are all work agents can do today. What they need is an order to do it in
+  and checks that make the result trustworthy. That's what this lifecycle gives them.
+- **A lifecycle, not a prompt.** Ad hoc prompting can produce code quickly, but it tends to
+  leave gaps in the spec, the tests and the record of why. Here every change follows the same
+  path, spec → build with tests → adversarial review → publish, with a person deciding at
+  each gate.
+- **For engineers and product managers alike.** A product manager can take an idea to a
+  tested, published feature without writing code. An engineer gets the spec, the tests and
+  the docs that usually get skipped, and spends their time on the decisions and the review
+  instead of the typing.
+
 ## Quick start
 **You need:**
 - **To start:** [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and a
@@ -43,61 +101,6 @@ merges back any file of yours that the copy overwrote.
 /debug <symptom or error>    → root cause, fix, regression test
 /deploy                      → check, merge, publish, confirm it's online
 ```
-
-## The loop at a glance
-Agents work between the gates. A person decides at each gate.
-
-```mermaid
-flowchart LR
-    subgraph PLAN
-        spec["/spec<br/>interview + prototype<br/>→ spec.md"]
-        g1{{"Gate 1 · you<br/>say 'approved'"}}
-    end
-    subgraph BUILD
-        build["/build<br/>plan, failing tests,<br/>code, refuter"]
-        g2{{"Gate 2 · you<br/>try 'How to test it'"}}
-    end
-    subgraph SHIP
-        g3{{"Gate 3 · you<br/>ask for /deploy"}}
-        deploy["/deploy<br/>check, secret scan,<br/>merge, online check"]
-    end
-    spec --> g1 --> build --> g2 --> g3 --> deploy
-    debug["/debug<br/>root cause + regression test"]
-    debug -.-> g2
-
-    classDef agent fill:#5ec4a0,stroke:#2f8f6c,color:#0b2a20
-    classDef gate fill:#1f2a5c,stroke:#1f2a5c,color:#ffffff
-    class spec,build,deploy,debug agent
-    class g1,g2,g3 gate
-```
-
-Green: agents do the work. Dark blue: you decide. `/debug` can be called at any point: it fixes
-the cause with a regression test, then you try the fix and ask for `/deploy` like any other change.
-
-| Gate | Who | What passes it |
-|---|---|---|
-| 1 · Spec | You | Say "approved" (or "aprobado") on `spec.md`. Workflow rule: agents don't build from an unapproved spec. |
-| 2 · Try it | You | Follow the "How to test it" steps `/build` hands over, one per acceptance criterion. Engineers usually review the branch's diff here too. |
-| 3 · Publish | You | Ask for `/deploy`. Workflow rule: agents don't merge into `main` or publish without that request. |
-
-## Why it exists
-- **Faster from idea to production.** Writing the spec, planning, coding, testing, reviewing
-  and documenting are all work agents can do today. What they need is an order to do it in
-  and checks that make the result trustworthy. That's what this lifecycle gives them.
-- **A lifecycle, not a prompt.** Ad hoc prompting can produce code quickly, but it tends to
-  leave gaps in the spec, the tests and the record of why. Here every change follows the same
-  path, spec → build with tests → adversarial review → publish, with a person deciding at
-  each gate.
-- **For engineers and product managers alike.** A product manager can take an idea to a
-  tested, published feature without writing code. An engineer gets the spec, the tests and
-  the docs that usually get skipped, and spends their time on the decisions and the review
-  instead of the typing.
-
-## Who does what
-| | Does | Never does |
-|---|---|---|
-| **You** (engineer or product manager) | Bring the problem, choose between the options the agent lays out, approve the spec, try the result (and review the code, if you want to), decide when to publish. | Have to write the spec, the tests or the docs by hand. |
-| **Agents** | Write the spec, the prototype, the plan, the tests, the code and the docs. Verify every criterion and try to break their own work before showing it. Log every judgment call. Talk to you in your language and at your level: technical with an engineer, plain words with someone who doesn't program. | Build an unapproved spec, merge into `main` or publish on their own, set priorities, or hide a failure. |
 
 ## One contract, end to end
 The approved acceptance criteria are numbered (AC-01, AC-02…) and the same list is used at
@@ -174,7 +177,12 @@ evidence is missing.
   secrets, auth, permissions or money beyond the spec, effects outside its branch, or a spec
   too inconsistent to follow.
 - **Every feature has one home.** One folder per feature (`specs/NNN-name/`) holds the spec,
-  the prototype, the plan and the decisions.
+  the prototype, the plan and the decisions. Decisions that outlive a feature get their own
+  file in `docs/adr/`.
+- **Your language in the conversation, English in the files.** The agent talks to you in the
+  language and at the level `/setup` wrote in `CLAUDE.md` (a teammate can keep their own in
+  `CLAUDE.local.md`, which isn't committed). Code, commits, docs and specs are always in
+  English.
 - **Code says what the system does; the spec says what it should do.** When docs and code
   disagree, the docs are fixed. When code and an approved spec disagree, someone investigates:
   either the code is fixed or the spec is changed with your approval.
@@ -236,14 +244,6 @@ Each feature flows one way: `spec.md` → `tasks.md` → tests and code → you 
   tests on every push, and deployment permissions limited to the people who should have them.
 - **Tests and review raise confidence; they don't prove correctness.** High-risk changes
   (money, security, personal data) still deserve a human review of the code.
-
-## Conventions
-- The agent talks to the owner (whoever directs the work) in the **owner language** and at the
-  **owner profile** that `/setup` writes in `CLAUDE.md`. Someone else on the team can keep
-  their own in `CLAUDE.local.md`, which isn't committed.
-- Everything written to the repository is in English: code, code comments, commits,
-  documentation, specs.
-- One folder per feature in `specs/`, one file per durable decision in `docs/adr/`.
 
 ## Contributing
 Issues and pull requests are welcome. A change to a command, a rule or the hook is a change
