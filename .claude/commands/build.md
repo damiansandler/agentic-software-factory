@@ -36,14 +36,16 @@ step covers (by its AC ID) and where its test lives. Continue without waiting fo
    to make it pass. If you add new logic and the number of tests didn't grow,
    that logic isn't covered: mark it ⚠️, not ✅.
 3. Run the tests and lint for what you touched.
-4. Invoke the `refuter` subagent with the task and the feature folder. If the
-   verdict is FIX, fix it and invoke it a second time. Two reviews per task is the maximum.
+4. Invoke the `refuter` subagent with this task (never several tasks in one review) and the
+   feature folder, and wait for its verdict. If it is FIX, fix it and ALWAYS invoke it a second
+   time, to review the fix. Don't invoke it a third time for the same task.
 5. If the second review still says FIX, apply the /debug protocol (root cause
    before moving on; its regression test is what proves the fix, since there is no third
    review) and record the finding in `decisions.md`. If that doesn't
    get it moving either, leave the task marked ⚠️ with a report of where you
    got stuck and move on to the next task that doesn't depend on it.
-6. One commit per task (Conventional Commits), with the test and its code together.
+6. One commit per task (Conventional Commits), with the test and its code together, before
+   starting the next task.
 
 ## 3. Rules during the build
 Don't ask me anything. For minor doubts, decide and write one line in the
