@@ -13,6 +13,13 @@ Talk to me in the owner language and at the owner profile (CLAUDE.md). Write eve
 - Make sure `.claude/test-command` holds the project's test command (see AGENTS.md →
   Commands). If it's missing, create it.
 - Create the `build/<short-name>` branch from main.
+- Make sure `.claude/settings.json` → `permissions.allow` has the test, lint, build and local
+  start commands from AGENTS.md → Commands, so they don't stop the build with a permission
+  prompt. One entry per command (for example `Bash(npm test:*)`, `Bash(npm run lint:*)`).
+  Never allow a whole tool that can run anything (`npx:*`, `npm:*`, `npm run:*`, `node:*`,
+  `python:*`…), nor commands that install, publish, deploy or change data. Never touch the
+  `deny` list. Skip this if AGENTS.md → Commands says to always ask; if I refuse the change,
+  go on without it.
 - Turn on the build marker: `touch .claude/.build-active`. While it exists, you
   can't finish with failing tests.
 
@@ -30,9 +37,10 @@ step covers (by its AC ID) and where its test lives. Continue without waiting fo
    that logic isn't covered: mark it ⚠️, not ✅.
 3. Run the tests and lint for what you touched.
 4. Invoke the `refuter` subagent with the task and the feature folder. If the
-   verdict is FIX, fix it and invoke it again (at most 5 rounds).
-5. If it still fails after 5 rounds, apply the /debug protocol (root cause
-   before moving on) and record the finding in `decisions.md`. If that doesn't
+   verdict is FIX, fix it and invoke it a second time. Two reviews per task is the maximum.
+5. If the second review still says FIX, apply the /debug protocol (root cause
+   before moving on; its regression test is what proves the fix, since there is no third
+   review) and record the finding in `decisions.md`. If that doesn't
    get it moving either, leave the task marked ⚠️ with a report of where you
    got stuck and move on to the next task that doesn't depend on it.
 6. One commit per task (Conventional Commits), with the test and its code together.
@@ -57,5 +65,6 @@ Before stopping to ask me, remove the marker: `rm -f .claude/.build-active`.
    docs/runbooks/ if the feature changed what they describe.
 3. Remove the marker: `rm -f .claude/.build-active`.
 4. Push the branch: `git push -u origin <branch>`.
-5. Give me a short summary: what was done, what is ⚠️, and "How to test it":
+5. Give me a short summary: what was done, what is ⚠️, which commands you added to the
+   permissions (if any), and "How to test it":
    how to start the app and, for each AC ID, the steps to verify it.

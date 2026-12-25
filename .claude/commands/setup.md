@@ -37,7 +37,10 @@ talk to them in that language and at that level.
    yourself the stack, how to start it, and the test, lint and build commands. Fill in
    "Stack" and "Commands" in AGENTS.md, put the test command in `.claude/test-command`, and
    add the stack's usual ignores to `.gitignore`. Tell the owner what you found in one or two
-   sentences.
+   sentences, and ask whether those commands may run without asking for permission each time.
+   If they agree, add them to `.claude/settings.json` following the permissions rule in
+   `.claude/commands/build.md` → "Before starting". If they don't, write "Permissions: always
+   ask before running these commands" under "Commands" in AGENTS.md, so `/build` respects it.
    If there's no source code yet, leave those sections as _TODO_: the first `/spec` proposes
    a stack and the first `/build` fills them in.
 
