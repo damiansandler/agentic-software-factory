@@ -1,6 +1,6 @@
 # Business
 
-_TODO: `/setup` fills in Product; each `/spec` adds actors, rules and words as they appear, and reads this file before every interview._
+_TODO: `/setup` fills in Product; each feature adds actors, rules and words as they appear._
 
 ## Product
 What it is and the problem it solves, in two or three sentences.

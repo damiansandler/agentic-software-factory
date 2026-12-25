@@ -7,69 +7,65 @@
 Take software from idea to production with AI agents doing the work and you making the
 decisions. A ready-to-use **Agentic Development Lifecycle (ADLC)** for Claude Code.
 
-Agents interview you, write the spec and a clickable prototype, build with tests first, try to
-break their own work, debug to the root cause and publish. You approve at three moments: the
-spec, the result and the release. It works whether you program or not: the agents talk to you
-in your language and at your level. Any product, any stack, any host.
+You ask for what you want in your own words. The agent chooses how much process it needs, builds
+it with tests, has another agent try to break it, looks at the result on screen and tells you
+what you can try. You decide what matters: anything high-risk, real product doubts and when to
+publish. It works whether you program or not: the agents talk to you in your language and at your
+level. Any product, any stack, any host.
 
 ## How it works
-Agents work between the gates. A person decides at each gate.
+You don't have to know any command. The agent picks one of four paths and says which one:
+
+| You ask for | Path | What happens |
+|---|---|---|
+| A text, a style, a detail | **Small** (`/tweak`) | It changes it, checks it and shows you. |
+| A filter, a form, a screen, a rule | **Normal** (`/feature`), the default | It asks you first only if a wrong guess would mean redoing the work. Then it builds it, and one independent review covers the whole feature. |
+| Login, permissions, money, personal data, deleting data | **High-risk** (`/spec`, then `/build`) | You approve a written spec first. Each high-risk task gets its own review. |
+| Something that doesn't work | **Fix** (`/debug`) | It finds the cause, fixes it and adds a test so it doesn't come back. |
 
 ```mermaid
 flowchart LR
-    subgraph PLAN
-        spec["/spec<br/>interview + prototype<br/>→ spec.md"]
-        g1{{"Gate 1 · you<br/>say 'approved'"}}
-    end
-    subgraph BUILD
-        build["/build<br/>plan, failing tests,<br/>code, refuter"]
-        g2{{"Gate 2 · you<br/>try 'How to test it'"}}
-    end
-    subgraph SHIP
-        g3{{"Gate 3 · you<br/>ask for /deploy"}}
-        deploy["/deploy<br/>check, secret scan,<br/>merge, online check"]
-    end
-    spec --> g1 --> build --> g2 --> g3 --> deploy
-    debug["/debug<br/>root cause + regression test"]
-    debug -.-> g2
+    ask{{"You ask in<br/>your own words"}}
+    tweak["Small<br/>change + check"]
+    feature["Normal<br/>short spec, build,<br/>one review"]
+    spec["High-risk<br/>spec"]
+    g1{{"You say<br/>'approved'"}}
+    build["build,<br/>review per<br/>risky task"]
+    debug["Fix<br/>root cause + test"]
+    g2{{"You try it"}}
+    deploy["/deploy<br/>check, secret scan,<br/>merge, online check"]
+    ask --> tweak --> g2
+    ask --> feature --> g2
+    ask --> spec --> g1 --> build --> g2
+    ask --> debug --> g2
+    g2 -->|"you ask to publish"| deploy
 
     classDef agent fill:#5ec4a0,stroke:#2f8f6c,color:#0b2a20
     classDef gate fill:#1f2a5c,stroke:#1f2a5c,color:#ffffff
-    class spec,build,deploy,debug agent
-    class g1,g2,g3 gate
+    class tweak,feature,spec,build,debug,deploy agent
+    class ask,g1,g2 gate
 ```
 
-Green: agents do the work. Dark blue: you decide. `/debug` can be called at any point: it fixes
-the cause with a regression test, then you try the fix and ask for `/deploy` like any other change.
+Green: agents do the work. Dark blue: you decide. If a change turns out to be riskier than it
+looked, the agent moves it to the right path and tells you.
 
-**Small adjustments take a shorter path.** `/tweak` changes a text, a style or a detail of an
-existing screen without a spec, a prototype or the `refuter`: the agent makes the change, runs the
-full check and you go straight to gate 2. If it touches a business rule, data, login, permissions
-or money, the agent stops and sends you to `/spec`.
+What is always yours:
 
-The gates are always yours:
-
-| Gate | What passes it |
+| Decision | What it means |
 |---|---|
-| 1 · Spec | Say "approved" (or "aprobado") on `spec.md`. Workflow rule: agents don't build from an unapproved spec. A `/tweak` has no spec, so it skips this gate. |
-| 2 · Try it | Follow the "How to test it" steps `/build` hands over, one per acceptance criterion (or look at the change, after a `/tweak`). Engineers usually review the branch's diff here too. |
-| 3 · Publish | Ask for `/deploy`. Workflow rule: agents don't merge into `main` or publish without that request. |
-
-Who does what, across the whole loop:
-
-| | Does | Never does |
-|---|---|---|
-| **You** (engineer or product manager) | Bring the problem, choose between the options the agent lays out, approve the spec, try the result (and review the code, if you want to), decide when to publish. | Have to write the spec, the tests or the docs by hand. |
-| **Agents** | Write the spec, the prototype, the plan, the tests, the code and the docs. Verify every criterion and try to break their own work before showing it. Log every judgment call. Talk to you in your language and at your level: technical with an engineer, plain words with someone who doesn't program. | Build an unapproved spec, merge into `main` or publish on their own, set priorities, or hide a failure. |
+| Approve the spec of a high-risk change | Say "approved" (or "aprobado"). Workflow rule: agents don't build a high-risk change without it. |
+| Answer real product doubts | The agent asks only when the answer changes what gets built, everything together. |
+| Try the result | Every delivery ends with what you can try now, step by step. Engineers usually review the branch's diff here too. |
+| Publish | Ask for it. Workflow rule: agents don't merge into `main` or publish on their own. |
 
 ## Why use it
 - **Faster from idea to production.** Writing the spec, planning, coding, testing, reviewing
   and documenting are all work agents can do today. What they need is an order to do it in
   and checks that make the result trustworthy. That's what this lifecycle gives them.
 - **A lifecycle, not a prompt.** Ad hoc prompting can produce code quickly, but it tends to
-  leave gaps in the spec, the tests and the record of why. Here every feature follows the same
-  path, spec → build with tests → adversarial review → publish, with a person deciding at
-  each gate. Only small adjustments take a shorter one.
+  leave gaps in the spec, the tests and the record of why. Here every
+  feature gets a spec, tests and an independent review, and the amount of process matches the
+  risk of the change.
 - **For engineers and product managers alike.** A product manager can take an idea to a
   tested, published feature without writing code. An engineer gets the spec, the tests and
   the docs that usually get skipped, and spends their time on the decisions and the review
@@ -98,15 +94,36 @@ https://github.com/damiansandler/agentic-software-factory into this project, exc
 folder"_. Then type `/setup` (if Claude Code doesn't recognize it yet, reopen the project). It
 merges back any file of yours that the copy overwrote.
 
-**Then, every day** (replace the text in `< >` with your own words):
+**Then, every day**, ask in your own words: _"I want to filter customers by country"_, _"this
+button should say Save"_, _"publish it"_. One chat per feature works best: long chats get
+summarized and lose detail.
+
+If you'd rather choose the path yourself, type the command:
 
 ```text
-/spec <feature or problem>   → interview (or a draft from your notes) + prototype → a spec for you to approve
-/build                       → plan, tests first, code, self-review
+/tweak <small adjustment>    → a text, a style or a detail
+/feature <what you want>     → short spec, build, one review, ready to try
+/spec <feature or problem>   → a detailed spec for you to approve
+/build                       → builds the approved spec
 /debug <symptom or error>    → root cause, fix, regression test
-/tweak <small adjustment>    → change a text, a style or a detail, without a spec
 /deploy                      → check, merge, publish, confirm it's online
 ```
+
+**Update a project that already uses the factory.** With no work half done, open it in Claude
+Code and ask:
+
+```text
+Update the factory in this project from https://github.com/damiansandler/agentic-software-factory
+(branch main). Work on a new branch and don't touch the product's code.
+- Replace .claude/commands/, .claude/agents/refuter.md and .claude/hooks/ with the new ones. If
+  one of them has changes made in this project, show me before replacing it.
+- In CLAUDE.md, AGENTS.md, .claude/settings.json, .gitignore and specs/README.md, bring in what
+  is new and keep everything that is specific to this project.
+- Leave my other agents, docs/, specs and .claude/test-command as they are.
+Then fill in the high-risk areas of this product and tell me what changed and any conflict.
+```
+
+To undo it, don't merge that branch, or revert its merge.
 
 ## What you get
 
@@ -116,12 +133,13 @@ merges back any file of yours that the copy overwrote.
 ├── README.md                  ← this page (/setup replaces it with your project's own)
 ├── CLAUDE.md                  ← how the agent talks to you: your language and your level
 ├── AGENTS.md                  ← rules for any agent: project, stack, commands, hard rules
-├── ARCHITECTURE.md            ← how the system works (kept up to date by /build)
+├── ARCHITECTURE.md            ← how the system works (kept up to date with every feature)
+├── DESIGN.md                  ← how it looks (written with the first feature that has screens)
 ├── LICENSE                    ← MIT (/setup asks which license your project uses)
 ├── .env.example               ← names of the secret settings, never their values
 ├── .claude/
-│   ├── commands/              ← /setup, /spec, /build, /debug, /tweak, /deploy
-│   ├── agents/refuter.md      ← the reviewer that tries to break every task
+│   ├── commands/              ← /setup and the paths: /tweak, /feature, /spec, /build, /debug, /deploy
+│   ├── agents/refuter.md      ← the reviewer that tries to break every feature
 │   ├── hooks/stop-tests.sh    ← blocks finishing a build with failing tests
 │   ├── test-command           ← the project's test command, used by the hook
 │   └── settings.json          ← permissions: what runs without asking, what is blocked
@@ -134,27 +152,28 @@ merges back any file of yours that the copy overwrote.
 └── specs/
     └── NNN-feature-name/      ← one folder per feature
         ├── spec.md            ← what to build, with numbered criteria (AC-01…)
-        ├── prototype/         ← clickable prototype, when there are screens
-        ├── tasks.md           ← the build plan
-        └── decisions.md       ← small rulings taken during the build
+        ├── prototype/         ← only when there is no app yet, or alternatives to compare
+        ├── tasks.md           ← the build plan, for high-risk features
+        └── decisions.md       ← small rulings taken during the build, if any
 ```
 
-Each feature flows one way: `spec.md` → `tasks.md` → tests and code → you try it →
-`/deploy`. If the requirements change, the spec changes first and is approved again.
+Each feature flows one way: `spec.md` → tests and code → review → you try it → publish. If the
+requirements change, the spec changes too; an approved one is approved again.
 
 ### Each piece
 
 | Piece | File | What it does |
 |---|---|---|
-| Rules for the agent | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | How to talk to you (your language, your technical level), the workflow, the hard rules. `AGENTS.md` has _TODO_ sections that `/setup` and the first `/spec`, `/build` and `/deploy` fill in with you. |
+| Rules for the agent | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | How to talk to you, how to choose the path, the hard rules, the high-risk areas, how screens are made and your own corrections. `AGENTS.md` has _TODO_ sections that `/setup` and the first `/spec`, `/build` and `/deploy` fill in with you. |
 | `/setup` | [`.claude/commands/setup.md`](.claude/commands/setup.md) | Once per project: asks your language, your level and what the project is, and configures the rest. |
-| `/spec` | [`.claude/commands/spec.md`](.claude/commands/spec.md) | Interviews you one question at a time or, if you already have written material, drafts the spec from it and asks only what's missing. Builds a clickable prototype if there are screens, and writes `specs/NNN-name/spec.md` with numbered criteria until you approve it. |
-| `/build` | [`.claude/commands/build.md`](.claude/commands/build.md) | Builds an approved spec without pauses: plan in `tasks.md`, test first, one commit per task, at most three `refuter` reviews per task, minor rulings in `decisions.md`. |
+| `/feature` | [`.claude/commands/feature.md`](.claude/commands/feature.md) | The default. Questions only when a wrong guess would be expensive, a short spec, build with tests, a look at the real screen and one independent review of the whole feature. |
+| `/spec` | [`.claude/commands/spec.md`](.claude/commands/spec.md) | For high-risk or complex features. Interviews you one question at a time or, if you already have written material, drafts the spec from it and asks only what's missing. Writes `specs/NNN-name/spec.md` with numbered criteria; once you approve it, the build starts. |
+| `/build` | [`.claude/commands/build.md`](.claude/commands/build.md) | Builds an approved spec without pauses: plan in `tasks.md`, test first, one commit per task, a review for each high-risk task and one for the whole feature, at most three rounds each, minor rulings in `decisions.md`. |
 | `/debug` | [`.claude/commands/debug.md`](.claude/commands/debug.md) | From a symptom to the root cause, with a regression test. |
 | `/tweak` | [`.claude/commands/tweak.md`](.claude/commands/tweak.md) | A small adjustment without a spec: checks that it really is small, changes it, adds a test if the behavior changes, runs the full check. |
 | `/deploy` | [`.claude/commands/deploy.md`](.claude/commands/deploy.md) | Runs the full check, scans the commits for secrets, merges into `main`, pushes and waits until the new version is online. |
-| `refuter` | [`.claude/agents/refuter.md`](.claude/agents/refuter.md) | Sub-agent that tries to prove each task does NOT meet its criteria or breaks a hard rule. |
-| Tests hook | [`.claude/hooks/stop-tests.sh`](.claude/hooks/stop-tests.sh), `.claude/test-command` | While `/build` runs, Claude Code can't finish with failing tests. |
+| `refuter` | [`.claude/agents/refuter.md`](.claude/agents/refuter.md) | Sub-agent that tries to prove a finished feature, or a high-risk task, does NOT meet its criteria or breaks a hard rule. Only failures that matter send it back. |
+| Tests hook | [`.claude/hooks/stop-tests.sh`](.claude/hooks/stop-tests.sh), `.claude/test-command` | While a feature is being built, Claude Code can't finish with failing tests. |
 | Permissions | [`.claude/settings.json`](.claude/settings.json) | Blocks the common ways to read env files with secrets, force push and delete folders recursively. Pattern-based: not every variant. `/setup` or the first `/build` adds your project's own test, lint, build and start commands, so they run without asking. |
 | Documentation skeleton | `ARCHITECTURE.md`, `docs/`, `specs/` | Where each kind of knowledge lives: ADRs, providers, runbooks, status, business, specs. |
 
@@ -162,18 +181,17 @@ Each feature flows one way: `spec.md` → `tasks.md` → tests and code → you 
 
 ### One criterion, from spec to release
 
-The approved acceptance criteria are numbered (AC-01, AC-02…) and the same list is used at
-every step:
+The acceptance criteria are numbered (AC-01, AC-02…) and the same list is used at every step:
 
-1. `/spec` writes them in product language and you approve them.
-2. `/build` turns each one into a test that fails first, named after its AC ID, then writes
+1. The spec has them in product language. In a high-risk feature you approve them.
+2. The build turns each one into a test that fails first, named after its AC ID, then writes
    the code that makes it pass.
 3. The `refuter` sub-agent tries to prove each one is NOT met.
-4. You try the same list, by AC ID, in "How to test it".
+4. You try the same list, by AC ID, in "what you can try now".
 5. When something breaks later, `/debug` adds a regression test for the reproduced failure.
 
-Agents never reword a criterion on the way. If the requirements change, the spec is updated
-and approved again.
+Agents never reword a criterion on the way. If the requirements change, the spec is updated,
+and an approved one is approved again.
 
 An illustrative example of one criterion through the loop:
 
@@ -187,6 +205,7 @@ An illustrative example of one criterion through the loop:
 
 ### A `/spec` interview
 
+For high-risk or complex features, or when you want to define something in detail first.
 If you already have notes or a document, name it: the agent drafts the spec from it, marks what
 it had to assume and asks only what's missing, all together. If you start from an idea, it's a
 conversation, not a form: one question at a time. With someone who doesn't program it never
@@ -211,8 +230,7 @@ uses a technical word. An illustrative example:
 > few seconds?
 
 A few minutes later: `specs/004-download-orders/spec.md` with the problem, the flow, the
-rules, the edge cases and the numbered acceptance criteria, plus a clickable prototype,
-waiting for "approved".
+rules, the edge cases and the numbered acceptance criteria, waiting for "approved".
 
 ### Fixing a bug with `/debug`
 
@@ -240,10 +258,15 @@ evidence is missing.
   (money, security, personal data) still deserve a human review of the code.
 
 ## Design principles
-- **Agents propose, you decide.** Approving a spec, accepting the result and publishing are
-  always yours.
+- **Agents propose, you decide.** High-risk specs, real product doubts, accepting the result and
+  publishing are always yours. The process isn't your job: the agent chooses it.
+- **As much process as the risk deserves.** A label doesn't need a spec; a permission does.
+- **You correct something once.** A correction that applies elsewhere becomes a rule of the
+  project, in `AGENTS.md`.
+- **Looks are checked by looking.** A screen isn't done because its tests pass: the agent opens
+  the real app and looks at it.
 - **Nothing is trusted until someone tried to break it.** In a feature, first the `refuter`, then
-  you. In a `/tweak`, the full check and you.
+  you. In a small change, the full check and you.
 - **A criterion without a test isn't done.** Each one starts as a failing test. If the
   behavior grew and the tests didn't, that's a warning, not a pass.
 - **Small doubts don't stop the build.** Minor ones are decided and logged in `decisions.md`.
