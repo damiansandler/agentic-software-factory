@@ -37,10 +37,10 @@ step covers (by its AC ID) and where its test lives. Continue without waiting fo
    that logic isn't covered: mark it ⚠️, not ✅.
 3. Run the tests and lint for what you touched.
 4. Invoke the `refuter` subagent with this task (never several tasks in one review) and the
-   feature folder, and wait for its verdict. If it is FIX, fix it and ALWAYS invoke it a second
-   time, to review the fix. Don't invoke it a third time for the same task.
-5. If the second review still says FIX, apply the /debug protocol (root cause
-   before moving on; its regression test is what proves the fix, since there is no third
+   feature folder, and wait for its verdict. While it is FIX, fix it and ALWAYS invoke it
+   again, to review the fix, up to three reviews per task in total.
+5. If the third review still says FIX, apply the /debug protocol (root cause
+   before moving on; its regression test is what proves the fix, since there is no fourth
    review) and record the finding in `decisions.md`. If that doesn't
    get it moving either, leave the task marked ⚠️ with a report of where you
    got stuck and move on to the next task that doesn't depend on it.
