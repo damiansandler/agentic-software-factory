@@ -7,7 +7,8 @@ _`/build` updates it when a feature is finished._
 |---|---|
 
 ## How we work
-`/spec` → `/build` → `/deploy`, with `/debug` for errors. See CLAUDE.md.
+`/spec` → `/build` → `/deploy`, with `/debug` for errors and `/tweak` for small
+adjustments. See CLAUDE.md.
 
 ## Accounts and configuration (secret values do NOT go here)
 Which external accounts exist, which environment variables each environment needs (names

@@ -31,11 +31,14 @@ and hook messages).
 
 ## Workflow
 0. `/setup`: once per project, asks the owner a few questions and configures the factory.
-1. `/spec`: interview the owner and write `specs/NNN-name/spec.md` (until it says "Status: approved").
+1. `/spec`: interview the owner, or draft from the material they already have, and write
+   `specs/NNN-name/spec.md` (until it says "Status: approved").
 2. `/build`: build that spec without interruptions, with `tasks.md` (plan) and `decisions.md`
    (minor rulings) in the same folder.
 3. `/debug`: investigate an error down to the root cause and fix it there.
-4. `/deploy`: verify, merge the current branch into `main` and publish it.
+4. `/tweak`: make a small adjustment (wording, style, a detail of an existing screen) without a
+   spec. Anything bigger goes through `/spec`.
+5. `/deploy`: verify, merge the current branch into `main` and publish it.
 
 The `refuter` subagent (`.claude/agents/refuter.md`) reviews each build task trying to
 refute its acceptance criteria. A Stop hook (`.claude/hooks/stop-tests.sh`) blocks finishing
