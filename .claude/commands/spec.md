@@ -13,17 +13,33 @@ more decision of this interview: include it in the solution directions, with its
 in plain words, and write my choice in the spec's technical notes. The first `/build` writes
 it into AGENTS.md.
 
+If what I ask for fits "What counts as a tweak" in `.claude/commands/tweak.md`, tell me it
+doesn't need a spec, suggest `/tweak` and wait for my answer before going on.
+
 Create the feature folder `specs/NNN-short-name/`, where NNN is the next number after the
 highest one in `specs/` (for example `003-export-to-csv`). Everything for this feature
 lives there.
 
-Interview me ONE question at a time, at the owner profile (CLAUDE.md), in this order:
+Whichever way you get there, the spec has to settle these five topics:
 1. The problem and who it is for (with concrete examples).
 2. The flow, step by step.
 3. The edge cases (an external service fails or is slow, a request or message arrives
    twice, the user abandons halfway, data changes between two steps).
 4. Two or three solution directions with their trade-offs; I choose.
 5. How we'll know it works.
+
+**If I already have written material** (a file I name, a document in the project, or a detailed
+description in my message), start from a draft instead of an interview:
+1. Read it and write `spec.md` with everything it settles. Its first line is "Status: draft".
+   Mark every gap you filled yourself with "ASSUMED:", so nothing invented passes as mine.
+2. Ask me only what is missing or contradictory, all together in one short numbered list, most
+   important first, each question with the answer you propose. Include every ASSUMED item.
+   Don't reopen what the material already decides.
+3. Always include the edge cases of topic 3 that the material doesn't cover, even if the rest
+   is complete: that's where most problems hide.
+4. Update the draft with my answers. Ask again only if an answer opens a new doubt.
+
+**If I don't**, interview me ONE question at a time, in the order above.
 
 If something depends on how an external provider behaves and it's not in docs/providers/,
 tell me instead of assuming it.
@@ -46,6 +62,10 @@ docs/adr/ using docs/adr/template.md and link it from the spec.
 If the requirements change after approval, edit the spec, show me what changed and wait for
 a new approval.
 
+Before showing me the final spec, check that no "ASSUMED:" is left in it: each one is either
+confirmed by me or removed.
+
 Show me the spec and wait for my approval: "approved", or "aprobado" when the owner language
 is Spanish. Nothing else counts as approval. Only then add the line "Status: approved" (always
-in English) at the top of the spec. Don't build anything in this command.
+in English) at the top of the spec, replacing "Status: draft" if it's there. Don't build
+anything in this command.
