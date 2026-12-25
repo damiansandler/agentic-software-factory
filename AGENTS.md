@@ -20,9 +20,10 @@ only, or real). Link ARCHITECTURE.md for how it works and docs/adr/ for why._
 | Durable product and architecture decisions | `docs/adr/` |
 | Product, actors, business rules, glossary | `docs/business.md` |
 | What's done, configuration, pending work | `docs/status.md` |
+| Visual design: colors, type, spacing, components, patterns | `DESIGN.md` (written with the first feature that has screens) |
 | One file per external provider or service | `docs/providers/` |
 | What to do when something breaks | `docs/runbooks/` |
-| Feature specs, build plans and build decisions | `specs/NNN-name/` (`spec.md`, `tasks.md`, `decisions.md`) |
+| Feature specs, build plans and build decisions | `specs/NNN-name/` (`spec.md`; `tasks.md` and `decisions.md` when needed) |
 
 ## Stack
 _TODO: languages, frameworks, database, test runner, and where code lives._
@@ -56,6 +57,43 @@ _TODO: used by `/deploy`._
   failed step can be retried without repeating the previous ones.
 - **Never hide a failure:** no empty try/catch, no raised timeouts or retries to make an
   error go away. Find the cause (`/debug`).
+
+## High-risk areas
+A change is high-risk when it changes how one of these works, not when it merely uses it.
+Adding a column, an endpoint or a business rule isn't high-risk by itself.
+- Login, permissions, and what keeps one customer's data apart from another's.
+- Money: payments, charges, or a new way of spending it.
+- Personal data and secrets.
+- Deleting, migrating or rewriting data that already exists.
+- Actions outside the product that can't be undone (sending emails, calling a live service).
+
+_TODO: add the ones of this product, one line each._
+
+## Screens
+For any change a person can see:
+1. **Before:** say in one line what the person comes to do and which action is the main one. Look
+   at the neighbouring screens and `DESIGN.md`, and reuse their components and patterns. If
+   `DESIGN.md` doesn't exist, write one page from what the app already uses (in a new project,
+   from the owner's references) and improve it as features need it.
+2. **A kind of screen or interaction the app doesn't have and people don't know from other apps:**
+   show it to the owner before building all of it, first as a sketch. Build it with the project's real components and sample data, then
+   connect it; don't make a throwaway page. If there is no app to build it in yet, or there are
+   alternatives to compare, a throwaway HTML prototype is fine.
+3. **Every state:** empty, loading, error, success and a lot of data. Anything that takes more
+   than a second shows that it's working, and how far along it is when that can be known.
+4. **Before calling it done:** open the real app in a browser and go through the main action to
+   its end, with realistic data, as someone who has never seen it: is it clear what to do, what
+   just happened and what comes next? Look at screenshots of the states you changed, wide and
+   narrow. Fix what fails and look again, once or twice, not endlessly. If you couldn't open it, say so; never claim it was checked.
+
+If the Impeccable skill is installed, use it for the design work: `document` to write
+`DESIGN.md`, `shape` for point 2, `polish` before finishing a new or reworked screen. Leave
+`critique` and `audit` for when the owner asks for a design review.
+
+## The owner's rules
+Corrections the owner made once and that apply everywhere. Read them before building.
+
+_None yet. One line each, as they appear._
 
 ## Tests
 - Test first: every testable acceptance criterion has a test that fails before the code exists.

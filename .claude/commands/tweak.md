@@ -11,16 +11,17 @@ ALL of these must be true:
 - You can describe the whole result in one or two sentences, with no product decision left open.
 - It doesn't add or change a business rule, stored data, an API or data contract, or a call to
   an external service.
-- It doesn't touch login, permissions, money, personal data, secrets or deletions.
-- It doesn't contradict an acceptance criterion of an approved spec in `specs/`.
+- It doesn't touch a high-risk area (AGENTS.md → High-risk areas).
+- It doesn't contradict an acceptance criterion in `specs/`. One exception: if I asked for the new
+  wording or look myself, that is my decision; update the criterion in the same commit and tell me.
 
-If any is false, stop before changing anything, tell me which one in a sentence, and suggest
-`/spec` (or `/debug` if I'm describing something that is broken). If you find out halfway,
-stop there, don't commit, and tell me what is already changed.
+If any is false, tell me which one in a sentence and continue on the path it belongs to
+(CLAUDE.md → Choosing the path). If you find out halfway, also tell me what is already changed.
 
 ## Steps
 1. Read AGENTS.md and only the files the change needs. Search `specs/` for the screen or
-   behavior you're about to change, to check the last condition above.
+   behavior you're about to change, to check the last condition above. If a person can see the
+   change, follow AGENTS.md → Screens.
 2. Run `git status`. If there are uncommitted changes that aren't yours, leave them alone and
    never include them in your commit. If you're on `main`, create `build/<short-name>` from it.
    If you're on another branch, stay there when the tweak belongs to that work; otherwise
@@ -38,5 +39,5 @@ stop there, don't commit, and tell me what is already changed.
 8. One commit (Conventional Commits), with the test if there is one, and push the branch:
    `git push -u origin <branch>`. Don't merge into `main`: that's `/deploy`.
 
-End with two or three sentences: what changed, how to see it in the app, and that `/deploy`
-publishes it when I'm happy with it.
+End with two or three sentences: what changed, what I can try now, and that it gets published
+when I ask for it.

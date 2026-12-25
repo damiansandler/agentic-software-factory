@@ -19,7 +19,11 @@ that doesn't behave the way its spec in specs/ says). Follow this order:
    The regression test is criterion 1 of every fix.
 6. Blast radius: look for the same pattern elsewhere before calling the fix
    done, and run all the tests.
-7. If you learned something about a provider or a recurring failure, write it down in
+7. Work on a `build/<short-name>` branch (or the current one, if the error comes from its work),
+   run the full check from AGENTS.md → Commands, commit the test and the fix together and push the
+   branch. If the fix touches a high-risk area (AGENTS.md), have the `refuter` review it first.
+   Don't merge: that's `/deploy`.
+8. If you learned something about a provider or a recurring failure, write it down in
    docs/providers/ or docs/runbooks/.
 
 Never patch the symptom: don't raise timeouts, don't add retries to hide a

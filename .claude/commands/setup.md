@@ -32,7 +32,9 @@ talk to them in that language and at that level.
 
 ## 3. The project
 1. Ask what the product is, who it is for and what problem it solves, in a few sentences.
-   Fill in "Project in one paragraph" in AGENTS.md and "Product" in docs/business.md.
+   Fill in "Project in one paragraph" in AGENTS.md and "Product" in docs/business.md. From the
+   answer, add this product's own lines to "High-risk areas" in AGENTS.md and tell the owner
+   which ones they are.
 2. If the project already has source code (not only docs or configuration), find out
    yourself the stack, how to start it, and the test, lint and build commands. Fill in
    "Stack" and "Commands" in AGENTS.md, put the test command in `.claude/test-command`, and
@@ -78,6 +80,6 @@ Apply the answer.
 ## 6. Finish
 Commit the setup on the current branch (`chore: set up the Agentic Software Factory`); it is
 configuration, not a feature, so it needs no `build/` branch. Don't push. Then tell the owner,
-in two or three sentences, what you configured and that the next step is
-`/spec <the first feature or problem>`. Mention that where to publish is decided the first
-time they ask for `/deploy`.
+in two or three sentences, what you configured and that from now on they can ask for what they
+want in their own words, without commands. Mention that where to publish is decided the first
+time they ask to publish.

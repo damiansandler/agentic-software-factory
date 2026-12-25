@@ -7,7 +7,7 @@
 logs/
 
 # Claude Code: build marker and personal settings
-.claude/.build-active
+.build-active
 .claude/settings.local.json
 CLAUDE.local.md
 
