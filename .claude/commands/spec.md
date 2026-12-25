@@ -31,7 +31,8 @@ Whichever way you get there, the spec has to settle these five topics:
 **If I already have written material** (a file I name, a document in the project, or a detailed
 description in my message), start from a draft instead of an interview:
 1. Read it and write `spec.md` with everything it settles. Its first line is "Status: draft".
-   Mark every gap you filled yourself with "ASSUMED:", so nothing invented passes as mine.
+   Start with "ASSUMED:" every line that the material doesn't say, including the edge cases,
+   criteria and limits you added, so nothing invented passes as mine.
 2. Ask me only what is missing or contradictory, all together in one short numbered list, most
    important first, each question with the answer you propose. Include every ASSUMED item.
    Don't reopen what the material already decides.
