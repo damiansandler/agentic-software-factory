@@ -167,7 +167,7 @@ requirements change, the spec changes too; an approved one is approved again.
 | Rules for the agent | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | How to talk to you, how to choose the path, the hard rules, the high-risk areas, how screens are made and your own corrections. `AGENTS.md` has _TODO_ sections that `/setup` and the first `/spec`, `/build` and `/deploy` fill in with you. |
 | `/setup` | [`.claude/commands/setup.md`](.claude/commands/setup.md) | Once per project: asks your language, your level and what the project is, and configures the rest. |
 | `/feature` | [`.claude/commands/feature.md`](.claude/commands/feature.md) | The default. Questions only when a wrong guess would be expensive, a short spec, build with tests, a look at the real screen and one independent review of the whole feature. |
-| `/spec` | [`.claude/commands/spec.md`](.claude/commands/spec.md) | For high-risk or complex features. Interviews you one question at a time or, if you already have written material, drafts the spec from it and asks only what's missing. Writes `specs/NNN-name/spec.md` with numbered criteria; once you approve it, the build starts. |
+| `/spec` | [`.claude/commands/spec.md`](.claude/commands/spec.md) | For high-risk or complex features. Proposes every decision in one list, with alternatives, or drafts the spec from written material you already have and asks only what's missing. Writes `specs/NNN-name/spec.md` with numbered criteria; once you approve it, the build starts. |
 | `/build` | [`.claude/commands/build.md`](.claude/commands/build.md) | Builds an approved spec without pauses: plan in `tasks.md`, test first, one commit per task, a review for each high-risk task and one for the whole feature, at most three rounds each, minor rulings in `decisions.md`. |
 | `/debug` | [`.claude/commands/debug.md`](.claude/commands/debug.md) | From a symptom to the root cause, with a regression test. |
 | `/tweak` | [`.claude/commands/tweak.md`](.claude/commands/tweak.md) | A small adjustment without a spec: checks that it really is small, changes it, adds a test if the behavior changes, runs the full check. |
@@ -208,26 +208,25 @@ An illustrative example of one criterion through the loop:
 For high-risk or complex features, or when you want to define something in detail first.
 If you already have notes or a document, name it: the agent drafts the spec from it, marks what
 it had to assume and asks only what's missing, all together. If you start from an idea, it's a
-conversation, not a form: one question at a time. With someone who doesn't program it never
-uses a technical word. An illustrative example:
+short conversation: one question if the answer changes everything, then one list with what it
+proposes. With someone who doesn't program it never uses a technical word. An illustrative
+example:
 
 > **You:** /spec I want customers to be able to download their orders.
 >
-> **Agent:** Before anything else, the problem: who needs the download, and what do they do
-> with it afterwards?
+> **Agent:** Before anything else: who needs the download, and what do they do with it
+> afterwards?
 >
 > **You:** Our accountant. She copies everything into a spreadsheet every month.
 >
-> **Agent:** Then the goal is to save her that copying. Three ways: (a) a spreadsheet file with
-> the month's orders, (b) an automatic email on the 1st of every month, (c) a direct
-> connection to her accounting software. (a) is the fastest to have; (c) saves her the most
-> work but depends on which software she uses. Which one is closest?
+> **Agent:** Then the goal is to save her that copying. This is what I propose; tell me the
+> numbers you'd change:
+> 1. **Format:** a spreadsheet file with the month's orders. The alternative is an automatic
+>    email on the 1st of every month: less work for her, longer to build.
+> 2. **Refunded orders:** they go in the file, marked as refunded.
+> 3. **Large months:** up to 5,000 orders; the download may take a few seconds.
 >
-> **You:** (a).
->
-> **Agent:** Two edge cases, then I'll draft the spec: orders that were refunded, do they go
-> in the file? And if a month has thousands of orders, is it fine for the download to take a
-> few seconds?
+> **You:** Yes, but leave refunded orders out.
 
 A few minutes later: `specs/004-download-orders/spec.md` with the problem, the flow, the
 rules, the edge cases and the numbered acceptance criteria, waiting for "approved".
