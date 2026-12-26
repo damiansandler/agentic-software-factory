@@ -55,6 +55,8 @@ _TODO: used by `/deploy`._
   retries and logging (without secrets or personal data).
 - **States:** every multi-step operation has an explicit state and valid transitions; a
   failed step can be retried without repeating the previous ones.
+- **Other programs on this computer:** run the app on a free port and stop only the processes you
+  started, by their id; other copies or projects may be running. Never stop them by name.
 - **Never hide a failure:** no empty try/catch, no raised timeouts or retries to make an
   error go away. Find the cause (`/debug`).
 
@@ -76,15 +78,17 @@ For any change a person can see:
    `DESIGN.md` doesn't exist, write one page from what the app already uses (in a new project,
    from the owner's references) and improve it as features need it.
 2. **A kind of screen or interaction the app doesn't have and people don't know from other apps:**
-   show it to the owner before building all of it, first as a sketch. Build it with the project's real components and sample data, then
-   connect it; don't make a throwaway page. If there is no app to build it in yet, or there are
-   alternatives to compare, a throwaway HTML prototype is fine.
+   show it to the owner before building all of it, first as a sketch. Build it with the project's
+   real components and sample data, then connect it; don't make a throwaway page. If there is no
+   app to build it in yet, or there are alternatives to compare, a throwaway HTML prototype is
+   fine.
 3. **Every state:** empty, loading, error, success and a lot of data. Anything that takes more
    than a second shows that it's working, and how far along it is when that can be known.
 4. **Before calling it done:** open the real app in a browser and go through the main action to
    its end, with realistic data, as someone who has never seen it: is it clear what to do, what
    just happened and what comes next? Look at screenshots of the states you changed, wide and
-   narrow. Fix what fails and look again, once or twice, not endlessly. If you couldn't open it, say so; never claim it was checked.
+   narrow. Fix what fails and look again, once or twice, not endlessly. If you couldn't open it,
+   say so; never claim it was checked.
 
 If the Impeccable skill is installed, use it for the design work: `document` to write
 `DESIGN.md`, `shape` for point 2, `polish` before finishing a new or reworked screen. Leave

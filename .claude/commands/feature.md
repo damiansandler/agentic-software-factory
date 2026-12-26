@@ -17,15 +17,21 @@ exists before planning something new.
 List for yourself what you are assuming: who uses it, which data it works with and where it comes
 from, what is kept and for how long, what it replaces. Then **stop before creating anything** if
 one of these is true:
-- I didn't settle something and, if you guessed wrong, a good part of the work would be redone.
+- I didn't settle something and guessing wrong is expensive: a good part of the work would be
+  redone, or people would get a result they can't easily undo in the app. Look hard at anything
+  that writes many records at once (an import, a bulk change, a sync): what happens to the ones
+  that already exist, to what doesn't match anything, and to information that would be dropped.
 - What I asked contradicts how the app works today or something I said before.
 - The screen is a kind the app doesn't have and people don't know from other apps, or it changes
   how they find their way (a board, a calendar, an unusual way of filtering). A standard search
   box, form or table doesn't count.
+- It depends on how an external provider behaves and docs/providers/ doesn't say it.
 
 To stop, end your turn with one short message in the owner language: **what I'll build**, **what
-it doesn't include**, **what I'm assuming** and the questions, all together, each with the answer
-you propose. For a new kind of screen, add a sketch. Continue when I answer.
+it doesn't include**, and one numbered list with the decisions you propose, the most important
+first, with its alternative and what each one costs me. Ask only what changes the result. For a
+new kind of screen, add a sketch. My answer to that list is all you need: don't ask for a second
+approval.
 
 If none is true, don't ask for permission: build it, and tell me the small assumptions at the end.
 
@@ -36,10 +42,13 @@ If none is true, don't ask for permission: build it, and tell me the small assum
    stopping to ask me anything).
 2. Write `specs/NNN-short-name/spec.md` (next free number), at most about 300 words: first line
    "Status: in progress", then goal, what it does, edge cases, acceptance criteria (AC-01…) and
-   what is out of scope. No `tasks.md`; add `decisions.md` only for a ruling worth keeping.
+   what is out of scope. If it writes data, the edge cases include a save that fails halfway, the
+   same request twice and two people at the same time. No `tasks.md`; add `decisions.md` only for
+   a ruling worth keeping.
 3. If it has screens, follow AGENTS.md → Screens. If the project has no `DESIGN.md`, write it now.
 4. Build it yourself, without subagents. For each criterion a test can check, write the test
-   first and see it fail. While you work, run only the tests of what you touched.
+   first and see it fail. While you work, run only the tests of what you touched. If a
+   criterion can't be met as written, mark it ⚠️ with the reason; never reword it silently.
 
 ## 4. Check
 1. Run the full check from AGENTS.md → Commands, once, and commit.

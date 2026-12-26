@@ -21,8 +21,10 @@ that doesn't behave the way its spec in specs/ says). Follow this order:
    done, and run all the tests.
 7. Work on a `build/<short-name>` branch (or the current one, if the error comes from its work),
    run the full check from AGENTS.md → Commands, commit the test and the fix together and push the
-   branch. If the fix touches a high-risk area (AGENTS.md), have the `refuter` review it first.
-   Don't merge: that's `/deploy`.
+   branch. Don't merge: that's `/deploy`. A fix that only restores the expected behavior, proven
+   by its regression test, doesn't need another review. Have the `refuter` review the commit
+   before pushing only if the fix itself changes how login, permissions, money or the separation
+   between customers work, or modifies data that is already stored.
 8. If you learned something about a provider or a recurring failure, write it down in
    docs/providers/ or docs/runbooks/.
 

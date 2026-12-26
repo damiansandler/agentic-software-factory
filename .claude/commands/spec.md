@@ -40,7 +40,10 @@ description in my message), start from a draft instead of an interview:
    is complete: that's where most problems hide.
 4. Update the draft with my answers. Ask again only if an answer opens a new doubt.
 
-**If I don't**, interview me ONE question at a time, in the order above.
+**If I don't**, don't interview me one question at a time. First ask only what would change the
+whole approach (one or two questions, or none). Then send one numbered list with everything you
+propose for the five topics, the most important first, with its alternative and what each one
+costs me. Topic 4 needs separate directions only when they really differ.
 
 If something depends on how an external provider behaves and it's not in docs/providers/,
 tell me instead of assuming it.
