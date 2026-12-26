@@ -112,16 +112,27 @@ When a wrong guess would be expensive, it asks first, once:
 ├── ARCHITECTURE.md            ← how the system works
 ├── DESIGN.md                  ← how it looks (written with the first feature that has screens)
 ├── .env.example               ← names of the secret settings, never their values
-├── .claude/
-│   ├── commands/              ← /setup, the paths and /deploy, one file each
-│   ├── agents/refuter.md      ← the reviewer that tries to break each feature
-│   ├── hooks/stop-tests.sh    ← blocks finishing a feature with failing tests
-│   ├── test-command           ← the project's test command, used by the hook
-│   └── settings.json          ← permissions: what runs without asking, what is blocked
+├── .claude/                  ← commands, reviewer, tests hook and permissions (see the table)
 ├── docs/                      ← status, business rules, decisions, providers, runbooks
 └── specs/
     └── NNN-feature-name/      ← one folder per feature: spec, and plan and decisions when needed
 ```
+
+### Each piece
+
+| Piece | File | What it does |
+|---|---|---|
+| Rules for the agent | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | How to talk to you, how to choose the path, the hard rules, the high-risk areas, how screens are made and your corrections. |
+| `/setup` | [`setup.md`](.claude/commands/setup.md) | Once per project: asks your language, your level and what the project is, and configures the rest. |
+| `/tweak` | [`tweak.md`](.claude/commands/tweak.md) | A small adjustment without a spec: checks that it really is small, changes it and runs all the checks. |
+| `/feature` | [`feature.md`](.claude/commands/feature.md) | The default: a short spec, build with tests, a look at the real screen and one independent review. |
+| `/spec` | [`spec.md`](.claude/commands/spec.md) | For high-risk or complex features: proposes every decision in one list, or starts from notes you already have, and writes a spec for you to approve. |
+| `/build` | [`build.md`](.claude/commands/build.md) | Builds the approved spec without pauses: a plan, tests first, a review for each high-risk task and one for the whole feature. |
+| `/debug` | [`debug.md`](.claude/commands/debug.md) | From a symptom to the root cause, with a test so it doesn't come back. |
+| `/deploy` | [`deploy.md`](.claude/commands/deploy.md) | Runs all the checks, looks for secrets, merges into `main` and waits until the new version is online. |
+| `refuter` | [`refuter.md`](.claude/agents/refuter.md) | The independent reviewer: tries to prove that a feature fails. Only failures that matter send it back, with three reviews at most. |
+| Tests hook | [`stop-tests.sh`](.claude/hooks/stop-tests.sh), [`test-command`](.claude/test-command) | While a feature is being built, Claude Code can't finish with failing tests. |
+| Permissions | [`settings.json`](.claude/settings.json) | What runs without asking, and what is blocked: the common ways to read secrets, force push and delete folders. |
 
 The agent talks to you in your language, but code, commits, docs and specs are always in English.
 
