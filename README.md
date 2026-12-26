@@ -108,7 +108,7 @@ When a wrong guess would be expensive, it asks first, once:
 
 ```text
 ├── CLAUDE.md                  ← your language, your level and how the path is chosen
-├── AGENTS.md                  ← rules for any agent: hard rules, high-risk areas, your corrections
+├── AGENTS.md                  ← the rules: hard rules, high-risk areas, your corrections
 ├── ARCHITECTURE.md            ← how the system works
 ├── DESIGN.md                  ← how it looks (written with the first feature that has screens)
 ├── .env.example               ← names of the secret settings, never their values
