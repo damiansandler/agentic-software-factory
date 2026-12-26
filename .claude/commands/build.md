@@ -1,12 +1,12 @@
 ---
-description: Build an approved feature spec end to end, without pauses
+description: Build an approved spec end to end, without pauses (high-risk or complex features)
 ---
 Talk to me in the owner language and at the owner profile (CLAUDE.md). Write everything in the repository in English.
 
 ## Before starting
 - The feature is the folder I name, or else the highest-numbered folder in `specs/`.
   If its `spec.md` doesn't exist or doesn't say "Status: approved", stop and tell me.
-- Read CLAUDE.md, AGENTS.md, ARCHITECTURE.md, the spec and whatever you need from docs/.
+- Read the spec, ARCHITECTURE.md and whatever you need from docs/.
 - If "Stack" or "Commands" in AGENTS.md are still _TODO_ (the first build of a new project),
   fill them in from the stack the spec chose, and add the stack's usual ignores to
   `.gitignore`.
@@ -20,7 +20,7 @@ Talk to me in the owner language and at the owner profile (CLAUDE.md). Write eve
   `python:*`…), nor commands that install, publish, deploy or change data. Never touch the
   `deny` list. Skip this if AGENTS.md → Commands says to always ask; if I refuse the change,
   go on without it.
-- Turn on the build marker: `touch .claude/.build-active`. While it exists, you
+- Turn on the build marker: `touch .build-active`. While it exists, you
   can't finish with failing tests.
 
 ## 1. Plan
@@ -36,16 +36,18 @@ step covers (by its AC ID) and where its test lives. Continue without waiting fo
    to make it pass. If you add new logic and the number of tests didn't grow,
    that logic isn't covered: mark it ⚠️, not ✅.
 3. Run the tests and lint for what you touched.
-4. Invoke the `refuter` subagent with this task (never several tasks in one review) and the
-   feature folder, and wait for its verdict. While it is FIX, fix it and ALWAYS invoke it
-   again, to review the fix, up to three reviews per task in total.
-5. If the third review still says FIX, apply the /debug protocol (root cause
+4. If it has screens, follow AGENTS.md → Screens.
+5. One commit per task (Conventional Commits), with the test and its code together.
+6. If the task touches a high-risk area (AGENTS.md), invoke the `refuter` subagent with this task
+   (never several in one review), the feature folder, the commit range and the test results, and
+   wait for its verdict without changing any file. While it is FIX, fix it, commit and ALWAYS
+   invoke it again, to review the fix, up to three reviews per task in total. The other tasks
+   are covered by the review of the whole feature at the end.
+7. If the third review still says FIX, apply the /debug protocol (root cause
    before moving on; its regression test is what proves the fix, since there is no fourth
    review) and record the finding in `decisions.md`. If that doesn't
    get it moving either, leave the task marked ⚠️ with a report of where you
    got stuck and move on to the next task that doesn't depend on it.
-6. One commit per task (Conventional Commits), with the test and its code together, before
-   starting the next task.
 
 ## 3. Rules during the build
 Don't ask me anything. For minor doubts, decide and write one line in the
@@ -59,14 +61,17 @@ Stop and ask me ONLY if:
 3. it would have an effect outside the branch (merge, push to main, the state
    of an environment),
 4. the spec is so inconsistent that any path would be a guess.
-Before stopping to ask me, remove the marker: `rm -f .claude/.build-active`.
+Before stopping to ask me, remove the marker: `rm -f .build-active`.
 
 ## 4. When finished
 1. Run the full check from AGENTS.md (tests, lint, build). All green.
-2. Update README.md, ARCHITECTURE.md, docs/status.md, docs/providers/ and
+2. Unless every task was already reviewed on its own, invoke the `refuter` once for the whole
+   feature, the same way and with the same limit of three. If anything changed, run the full
+   check again.
+3. Update README.md, ARCHITECTURE.md, docs/status.md, docs/providers/ and
    docs/runbooks/ if the feature changed what they describe.
-3. Remove the marker: `rm -f .claude/.build-active`.
-4. Push the branch: `git push -u origin <branch>`.
-5. Give me a short summary: what was done, what is ⚠️, which commands you added to the
-   permissions (if any), and "How to test it":
+4. Remove the marker: `rm -f .build-active`.
+5. Commit what is left and push the branch: `git push -u origin <branch>`.
+6. Give me a short summary: what was done, what is ⚠️, which commands you added to the
+   permissions (if any), and what I can try now:
    how to start the app and, for each AC ID, the steps to verify it.

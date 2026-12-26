@@ -1,5 +1,5 @@
 ---
-description: Understand what to build and write the feature spec (with a visual prototype if there are screens)
+description: Define a high-risk or complex feature with the owner and write its spec for approval
 ---
 Talk to me in the owner language and at the owner profile (CLAUDE.md).
 
@@ -13,8 +13,8 @@ more decision of this interview: include it in the solution directions, with its
 in plain words, and write my choice in the spec's technical notes. The first `/build` writes
 it into AGENTS.md.
 
-If what I ask for fits "What counts as a tweak" in `.claude/commands/tweak.md`, tell me it
-doesn't need a spec, suggest `/tweak` and wait for my answer before going on.
+If I typed this command for something that fits a lighter path (CLAUDE.md → Choosing the path),
+tell me so in a sentence and ask which one I prefer before going on.
 
 Create the feature folder `specs/NNN-short-name/`, where NNN is the next number after the
 highest one in `specs/` (for example `003-export-to-csv`). Everything for this feature
@@ -40,21 +40,24 @@ description in my message), start from a draft instead of an interview:
    is complete: that's where most problems hide.
 4. Update the draft with my answers. Ask again only if an answer opens a new doubt.
 
-**If I don't**, interview me ONE question at a time, in the order above.
+**If I don't**, don't interview me one question at a time. First ask only what would change the
+whole approach (one or two questions, or none). Then send one numbered list with everything you
+propose for the five topics, the most important first, with its alternative and what each one
+costs me. Topic 4 needs separate directions only when they really differ.
 
 If something depends on how an external provider behaves and it's not in docs/providers/,
 tell me instead of assuming it.
 
-If the feature has screens, before asking for my approval generate
-`specs/NNN-short-name/prototype/index.html`: a single file, with fake data and no
-backend, that shows every screen and every state (success, error, loading, empty) and lets
-me click between them. Tell me how to open it in the browser and adjust it with my
-comments until I like it.
+If the feature has screens, follow AGENTS.md → Screens, points 1 to 3. Only when point 2 calls for
+a throwaway prototype, generate `specs/NNN-short-name/prototype/index.html` before asking for my
+approval: a single file, with fake data and no backend, that shows every screen and state and lets
+me click between them. Tell me how to open it and adjust it with my comments until I like it.
 
 Write `specs/NNN-short-name/spec.md`, in English, with: goal, flow, confirmed
 screens (if any), business rules, edge cases, acceptance criteria (a numbered list of
 verifiable things, written in product language: AC-01, AC-02…), out of scope and technical
-notes. The IDs never change once approved; if a criterion is dropped, its ID is retired.
+notes. Keep it as short as it can be: one line per rule and per criterion, nothing said twice.
+The IDs never change once approved; if a criterion is dropped, its ID is retired.
 
 If a product or architecture decision I make here is durable (it will outlive this
 feature: who pays, which provider, a limit, a security rule), propose an ADR for
@@ -68,5 +71,7 @@ confirmed by me or removed.
 
 Show me the spec and wait for my approval: "approved", or "aprobado" when the owner language
 is Spanish. Nothing else counts as approval. Only then add the line "Status: approved" (always
-in English) at the top of the spec, replacing "Status: draft" if it's there. Don't build
-anything in this command.
+in English) at the top of the spec, replacing "Status: draft" if it's there.
+
+When you ask for my approval, tell me that approving also starts the build, unless I say I only
+want it written. Once approved, follow `.claude/commands/build.md`. Never build before that.

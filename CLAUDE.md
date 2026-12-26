@@ -21,28 +21,44 @@ owner writes in, without technical words, and suggest running `/setup` first.
 Talk to the owner in the owner language and explain each important decision in one or two
 sentences.
 - **Non-technical owner:** plain words only (never "repository", "API", "migration"…); the
-  "How to test it" steps are things to do in the app.
-- **Technical owner:** technical terms, file paths and diffs are welcome; "How to test it"
+  "what you can try now" steps are things to do in the app.
+- **Technical owner:** technical terms, file paths and diffs are welcome; "what you can try now"
   also says which tests cover each criterion.
 
 The owner language is for the conversation only: everything written to the repository is in
 English (code, code comments, commit messages, documentation, specs, tasks, decisions, log
 and hook messages).
 
-## Workflow
-0. `/setup`: once per project, asks the owner a few questions and configures the factory.
-1. `/spec`: interview the owner, or draft from the material they already have, and write
-   `specs/NNN-name/spec.md` (until it says "Status: approved").
-2. `/build`: build that spec without interruptions, with `tasks.md` (plan) and `decisions.md`
-   (minor rulings) in the same folder.
-3. `/debug`: investigate an error down to the root cause and fix it there.
-4. `/tweak`: make a small adjustment (wording, style, a detail of an existing screen) without a
-   spec. Anything bigger goes through `/spec`.
-5. `/deploy`: verify, merge the current branch into `main` and publish it.
+## Choosing the path
+The owner asks for things in their own words and doesn't have to know any command. For each
+request that changes the product, choose the path yourself, say which one and why in one line,
+read its file and follow it. Don't ask the owner to type a command or to approve the choice.
 
-The `refuter` subagent (`.claude/agents/refuter.md`) reviews each build task trying to
-refute its acceptance criteria. A Stop hook (`.claude/hooks/stop-tests.sh`) blocks finishing
-with failing tests while `.claude/.build-active` exists.
+| The request | Path |
+|---|---|
+| Wording, style or a detail of something that exists | `.claude/commands/tweak.md` |
+| Something doesn't work as it should | `.claude/commands/debug.md` |
+| Anything else: a filter, a form, a screen, a new rule… (**the default**) | `.claude/commands/feature.md` |
+| It touches a high-risk area (AGENTS.md → High-risk areas), the owner wants to define it in detail first, or there is no code yet (the stack has to be chosen) | `.claude/commands/spec.md`, and `.claude/commands/build.md` once approved |
+
+- Judge the real risk of the change, not its size or the files it touches.
+- If a request mixes several things, use the path of the riskiest one, or split it and say so.
+- If it turns out to be riskier than it looked, move to the right path and say so.
+- When the owner types a command, that is the path.
+- `/deploy` (merge into `main` and publish) runs only when the owner asks for it. `/setup` runs
+  once per project.
+- A question gets an answer, not a build.
+
+Whatever the path:
+- **A correction is made once.** When the owner corrects something that would also apply
+  elsewhere ("show progress while a file loads"), add it in the same change as a one-line rule to
+  AGENTS.md → "The owner's rules", and look for other places that already break it.
+- **End with what the owner can try now**, in concrete steps that work in the app as it is today.
+- When a feature is finished and the owner starts an unrelated one, suggest a new chat in one line.
+
+The `refuter` subagent (`.claude/agents/refuter.md`) reviews finished features, and each
+high-risk task, trying to prove they fail. A Stop hook (`.claude/hooks/stop-tests.sh`) blocks
+finishing with failing tests while `.build-active` exists.
 
 ## Before starting a session
 Read `docs/status.md` (what's done, configuration, pending work). Read `ARCHITECTURE.md`,

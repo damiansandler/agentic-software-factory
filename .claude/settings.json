@@ -11,8 +11,8 @@
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(git push:*)",
-      "Bash(touch .claude/.build-active)",
-      "Bash(rm -f .claude/.build-active)"
+      "Bash(touch .build-active)",
+      "Bash(rm -f .build-active)"
     ],
     "deny": [
       "Read(./.env)",
