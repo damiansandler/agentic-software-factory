@@ -112,7 +112,7 @@ When a wrong guess would be expensive, it asks first, once:
 ├── ARCHITECTURE.md            ← how the system works
 ├── DESIGN.md                  ← how it looks (written with the first feature that has screens)
 ├── .env.example               ← names of the secret settings, never their values
-├── .claude/                  ← commands, reviewer, tests hook and permissions (see the table)
+├── .claude/                   ← commands, reviewer, tests hook and permissions (see the table)
 ├── docs/                      ← status, business rules, decisions, providers, runbooks
 └── specs/
     └── NNN-feature-name/      ← one folder per feature: spec, and plan and decisions when needed
