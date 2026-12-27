@@ -15,6 +15,9 @@ _TODO_, fill it in with me first.
   in with a merge (never rebase or force push) and resolve conflicts only if they are
   trivial; otherwise stop and ask me.
 
+- If the Turbo line in CLAUDE.md says `unreviewed`, tell me that what was built in turbo has not been
+  reviewed, and ask whether to review it first (`/turbo off`) or publish it as it is.
+
 ## 2. Verify
 If the spec of what is being published has a `Times:` line, write when it is published and commit
 it now. Run the full check from AGENTS.md → Commands (typecheck, lint, tests, build, whatever the

@@ -49,6 +49,13 @@ read its file and follow it. Don't ask the owner to type a command or to approve
   once per project.
 - A question gets an answer, not a build.
 
+**Turbo: off**
+
+Turbo is for when there is little time. While that line says `on`, every request that changes the
+product follows `.claude/commands/turbo.md` instead of the table and of what comes below. Only the
+owner turns it on (`/turbo`, "turbo mode") or off (`/turbo off`): read that file to do it. If the line
+says `unreviewed`, say so when the owner wants to publish or to use the product for real.
+
 Whatever the path:
 - **A correction is made once.** When the owner corrects something that would also apply
   elsewhere ("show progress while a file loads"), add it in the same change as a one-line rule to

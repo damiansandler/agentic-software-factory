@@ -83,6 +83,26 @@ merges back any file of yours that the copy overwrote.
 **Two tips:** use one chat per feature, because long chats lose detail. And if you'd rather choose
 the path yourself, type its command, for example `/spec I want customers to download their orders`.
 
+## When there is little time
+Turbo mode builds with the fewest steps: for a demo, a prototype or a deadline a few hours away.
+
+- **Turn it on:** type `/turbo`, or say _"turbo mode"_. It stays on in that project, also in a new
+  chat, and every answer starts by saying so.
+- **Turn it off:** type `/turbo off`. The agent then runs all the checks, has everything built in
+  turbo reviewed and fixes what comes up. If you can't wait, it stays noted as pending.
+
+| Skipped while it's on | Kept |
+|---|---|
+| The independent review and the full checks | A few quick tests of the main path |
+| The written spec and the documents | A look at each screen that changes |
+| Questions: it decides and tells you what it assumed | A saved version of each change, to go back in seconds |
+
+It never skips the hard rules, such as those about secrets. Changes to high-risk areas that touch real
+data, people, money or live services still take their normal path.
+
+More mistakes get through in turbo, so turn it off before using the result for real. If you try to
+publish without that review, the agent warns you first.
+
 ## An example
 Most requests need nothing from you until you try the result:
 
@@ -132,6 +152,7 @@ When a wrong guess would be expensive, it asks first, once:
 | `/build` | [`build.md`](.claude/commands/build.md) | Builds the approved spec without pauses: a plan, tests first, a review for each high-risk task and one for the whole feature. |
 | `/debug` | [`debug.md`](.claude/commands/debug.md) | From a symptom to the root cause, with a test so it doesn't come back. |
 | `/deploy` | [`deploy.md`](.claude/commands/deploy.md) | Runs all the checks, looks for secrets, merges into `main` and waits until the new version is online. |
+| `/turbo` | [`turbo.md`](.claude/commands/turbo.md) | For when there is little time: fewer steps while it's on, and everything reviewed when you turn it off. |
 | `refuter` | [`refuter.md`](.claude/agents/refuter.md) | The independent reviewer: tries to prove that a feature fails. Only failures that matter send it back, with three reviews at most. |
 | Tests hook | [`stop-tests.sh`](.claude/hooks/stop-tests.sh), [`test-command`](.claude/test-command) | While a feature is being built, Claude Code can't finish with failing tests. |
 | One check at a time | [`run-check.sh`](.claude/scripts/run-check.sh), [`check-ignore`](.claude/check-ignore) | With several chats open, their full checks take turns, so tests don't fail only for being slow. Code that already passed isn't checked again. |
