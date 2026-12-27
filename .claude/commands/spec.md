@@ -35,7 +35,7 @@ description in my message), start from a draft instead of an interview:
    Start with "ASSUMED:" every line that the material doesn't say, including the edge cases,
    criteria and limits you added, so nothing invented passes as mine.
 2. Ask me only what is missing or contradictory, all together in one short numbered list, most
-   important first, each question with the answer you propose. Include every ASSUMED item.
+   important first, each question with the answer you propose. The ASSUMED items that matter most go in it.
    Don't reopen what the material already decides. The limits of the rounds, below, also apply.
 3. Always include the edge cases of topic 3 that the material doesn't cover, even if the rest
    is complete: that's where most problems hide.
