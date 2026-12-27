@@ -53,7 +53,18 @@ Whatever the path:
 - **A correction is made once.** When the owner corrects something that would also apply
   elsewhere ("show progress while a file loads"), add it in the same change as a one-line rule to
   AGENTS.md → "The owner's rules", and look for other places that already break it.
-- **End with what the owner can try now**, in concrete steps that work in the app as it is today.
+- **Say how long it will take** before starting to build, from the `Times:` of similar specs in
+  `specs/` (with none, say it's a guess). If it goes over, say so without being asked, with the
+  reason and the new estimate. The same when a chat waits: for its turn to run the check, or for a
+  permission.
+- **End with what the owner can try now**, in concrete steps that work in the app as it is today,
+  and with **where the change is**, always the three: saved on GitHub, in the main version, in the
+  app the owner opens (and what to do to see it, such as restarting it). Look; don't assume.
+- **Close each feature with its times.** Keep one line in its `spec.md`, with the real times (run
+  `date`): `Times: asked … · approved … · ready … · published … · rounds: N · slowed by: …`. A
+  round is each time the owner asked for changes to something shown. If something slowed it or had
+  to be done twice, propose **one** change to the way of working, in a sentence; the owner decides.
+  Prefer changing or removing a rule to adding one. If nothing did, say nothing.
 - When a feature is finished and the owner starts an unrelated one, suggest a new chat in one line.
 
 The `refuter` subagent (`.claude/agents/refuter.md`) reviews finished features, and each

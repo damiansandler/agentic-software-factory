@@ -34,12 +34,15 @@ talk to them in that language and at that level.
 1. Ask what the product is, who it is for and what problem it solves, in a few sentences.
    Fill in "Project in one paragraph" in AGENTS.md and "Product" in docs/business.md. From the
    answer, add this product's own lines to "High-risk areas" in AGENTS.md and tell the owner
-   which ones they are.
+   which ones they are. Then ask which apps its users already know, or the owner wants it to work
+   like, and write them in AGENTS.md → Screens → Reference apps ("none" if there is none).
 2. If the project already has source code (not only docs or configuration), find out
    yourself the stack, how to start it, and the test, lint and build commands. Fill in
-   "Stack" and "Commands" in AGENTS.md, put the test command in `.claude/test-command`, and
-   add the stack's usual ignores to `.gitignore`. Tell the owner what you found in one or two
-   sentences, and ask whether those commands may run without asking for permission each time.
+   "Stack" and "Commands" in AGENTS.md (the check, through `.claude/scripts/run-check.sh`), put
+   that check in `.claude/test-command`, and add the stack's usual ignores to `.gitignore`. Look at
+   `.claude/check-ignore`: take out what a test, a linter or the build of this project does read.
+   Tell the owner what you found in one or two sentences, and ask whether those commands may run
+   without asking for permission each time.
    If they agree, add them to `.claude/settings.json` following the permissions rule in
    `.claude/commands/build.md` → "Before starting". If they don't, write "Permissions: always
    ask before running these commands" under "Commands" in AGENTS.md, so `/build` respects it.

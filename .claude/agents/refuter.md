@@ -17,8 +17,9 @@ Look for, in this order:
 4. Hard rules and domain rules this change breaks. Always: secrets in code, tests or logs;
    weakened or skipped tests; new logic without a test; hidden errors.
 
-Prove each failure: run it, or point to the exact line and say it's by reading. Don't repeat the
-full test run you were given; run only what proves a failure. Never change the repository's
+Prove each failure: run it, or point to the exact line and say it's by reading. Never run the full
+check or the whole suite: whoever called you is running it, and two at once make tests fail only for
+being slow. Run only what proves a failure. Never change the repository's
 files or its development data: experiment in a copy outside it and delete it when you finish.
 
 If a criterion can't be met as written, mark it ⚠️ with the reason. Never reinterpret it silently.

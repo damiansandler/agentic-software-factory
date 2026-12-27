@@ -1,2 +1,4 @@
-# The command that runs this project's tests, on the first non-comment line.
-# The Stop hook runs it while /build is active. Examples: npm test --silent · pytest -q · go test ./...
+# The project's check (AGENTS.md → Commands), on the first non-comment line, word for word the same: what
+# already passed isn't run again. The Stop hook runs it while .build-active exists. The wait is short, so
+# the hook ends before its own time limit. Example:
+# RUN_CHECK_WAIT=240 bash .claude/scripts/run-check.sh npm run check

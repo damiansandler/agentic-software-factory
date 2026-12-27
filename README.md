@@ -59,6 +59,8 @@ Green: agents do the work. Dark blue: you decide.
 - **The spec of a high-risk change.** Nothing is built until you say "approved".
 - **Whether the result is right.** Every delivery ends with what you can try now, step by step.
   If you correct something that applies to the whole app, it becomes a rule of the project.
+- **How the work improves.** Each feature keeps how long it took and how many rounds it needed. When
+  something slowed it, the agent proposes one change to the way of working, and you decide.
 - **When to publish.** Say _"publish it"_ (`/deploy`). The agent runs all the checks, looks for
   secrets, merges into `main` and confirms the new version is online.
 
@@ -132,6 +134,7 @@ When a wrong guess would be expensive, it asks first, once:
 | `/deploy` | [`deploy.md`](.claude/commands/deploy.md) | Runs all the checks, looks for secrets, merges into `main` and waits until the new version is online. |
 | `refuter` | [`refuter.md`](.claude/agents/refuter.md) | The independent reviewer: tries to prove that a feature fails. Only failures that matter send it back, with three reviews at most. |
 | Tests hook | [`stop-tests.sh`](.claude/hooks/stop-tests.sh), [`test-command`](.claude/test-command) | While a feature is being built, Claude Code can't finish with failing tests. |
+| One check at a time | [`run-check.sh`](.claude/scripts/run-check.sh), [`check-ignore`](.claude/check-ignore) | With several chats open, their full checks take turns, so tests don't fail only for being slow. Code that already passed isn't checked again. |
 | Permissions | [`settings.json`](.claude/settings.json) | What runs without asking, and what is blocked: the common ways to read secrets, force push and delete folders. |
 
 The agent talks to you in your language, but code, commits, docs and specs are always in English.

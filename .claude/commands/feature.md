@@ -15,7 +15,8 @@ exists before planning something new.
 
 ## 2. Decide whether to ask me first
 List for yourself what you are assuming: who uses it, which data it works with and where it comes
-from, what is kept and for how long, what it replaces. Then **stop before creating anything** if
+from, what is kept and for how long, what it replaces, and what belongs only to the example or the
+first customer I gave you and what has to work for any. Then **stop before creating anything** if
 one of these is true:
 - I didn't settle something and guessing wrong is expensive: a good part of the work would be
   redone, or people would get a result they can't easily undo in the app. Look hard at anything
@@ -51,17 +52,23 @@ If none is true, don't ask for permission: build it, and tell me the small assum
    criterion can't be met as written, mark it ⚠️ with the reason; never reword it silently.
 
 ## 4. Check
-1. Run the full check from AGENTS.md → Commands, once, and commit.
-2. Invoke the `refuter` once for the whole feature, with: the feature folder, the commit range,
-   the result of the check and the risks you know of. Don't change any file while it works.
-3. If the verdict is FIX, fix it with a test for each failure, commit, and ALWAYS invoke it
-   again on those fixes only. At most three reviews. If the third still says FIX, find the root
-   cause as in `/debug` and tell me what is left.
-4. If anything changed since the full check, run it again.
+1. Update the documents (Finish, point 1) and commit, so that what is checked is what gets
+   published. Then, **at the same time**, run the full check from AGENTS.md → Commands in the
+   background and invoke the `refuter` once for the whole feature, with: the feature folder, the
+   commit range, that the check is running, and the risks you know of. Don't change any file until
+   both have finished.
+2. Fix together what either of them found, with a test for each failure, and commit.
+3. If the verdict was FIX, ALWAYS have the fixes reviewed, at the same time as the check: a new
+   `refuter` with `model: sonnet`, the failures it has to see closed, the commits that fix them and
+   nothing else. Leave out `model` when a fix touches a high-risk area or is as big as a feature.
+   At most three reviews. If the third still says FIX, find the root cause as in `/debug` and tell
+   me what is left.
+4. The last commit has to have passed the full check. Run it: if it already did, it says so.
 
 ## 5. Finish
-1. Update only the documents that describe something you changed, and the feature's line in
-   docs/status.md. Set the spec's first line to "Status: done".
+1. The documents that describe something you changed, only those, and the feature's line in
+   docs/status.md, were updated before the check. Set the spec's first line to "Status: done" and
+   write its `Times:` (CLAUDE.md).
 2. Remove the marker (`rm -f .build-active`), commit and push the branch. Don't merge:
    that's `/deploy`.
 3. Tell me in a few lines: what it does now, what you assumed, anything ⚠️, and **what you can

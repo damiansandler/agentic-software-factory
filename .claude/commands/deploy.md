@@ -16,8 +16,10 @@ _TODO_, fill it in with me first.
   trivial; otherwise stop and ask me.
 
 ## 2. Verify
-Run the full check from AGENTS.md → Commands (typecheck, lint, tests, build, whatever the
-project has), in that order, and stop if anything fails (show me the error).
+If the spec of what is being published has a `Times:` line, write when it is published and commit
+it now. Run the full check from AGENTS.md → Commands (typecheck, lint, tests, build, whatever the
+project has), and stop if anything fails (show me the error). If it answers that this same code
+already passed, that is enough: don't force it to run again.
 
 ## 3. Check for secrets
 Verify that no commit about to be pushed contains the value of any secret variable listed
