@@ -9,7 +9,8 @@ This is the path for most features. If the change touches a high-risk area (AGEN
 the branch, tell me why in a sentence and continue from there.
 
 ## 1. Understand
-Read what this change needs, not everything: the screens and code it touches, their specs, and
+Read docs/business.md → Product, and don't ask me again what it settles. Then read what this change
+needs, not everything: the screens and code it touches, their specs, and
 any earlier material of mine that covers it (notes, a previous version). Look for what already
 exists before planning something new.
 

@@ -9,7 +9,8 @@ Talk to me in the owner language and at the owner profile (CLAUDE.md). Write eve
 - Read the spec, ARCHITECTURE.md and whatever you need from docs/.
 - If "Stack" or "Commands" in AGENTS.md are still _TODO_ (the first build of a new project),
   fill them in from the stack the spec chose, and add the stack's usual ignores to
-  `.gitignore`.
+  `.gitignore`. If it has screens, the first task that needs them sets up the library of components
+  with the colors and type of `DESIGN.md`.
 - Make sure `.claude/test-command` holds the project's check (see AGENTS.md → Commands). If it's
   missing, create it.
 - Create the `build/<short-name>` branch from main.

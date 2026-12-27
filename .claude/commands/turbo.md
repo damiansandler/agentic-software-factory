@@ -26,8 +26,12 @@ free name (`build/turbo`, `build/turbo-2`…) and go on there. Only `/deploy` ch
 4. Tell me in one or two sentences what is skipped, and that `/turbo off` brings it back.
 
 A project without code or without `/setup` can start here, with `git init` and a first commit if it has
-none. Choose the simplest stack that runs with one command and refreshes the screen by itself, say
-which in one line, and fill in Stack and Commands in AGENTS.md.
+none. Ask only once, in one message with your suggestions, what I haven't said yet: what it is and who
+it is for, the main thing a person does in it, and which apps I like. Write it in docs/business.md →
+Product and, in a few lines, in `DESIGN.md` (as in `.claude/commands/setup.md` → How it looks, without the
+sample screen). What the rest of `/setup` asks, decide it. Choose the simplest stack that runs with one
+command and refreshes the screen by itself, say which in one line, and fill in Stack and Commands in
+AGENTS.md.
 
 ## While it's on
 This replaces the paths of CLAUDE.md, for each request:

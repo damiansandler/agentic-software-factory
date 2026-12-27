@@ -53,6 +53,8 @@ flowchart LR
 Green: agents do the work. Dark blue: you decide.
 
 **What you decide:**
+- **What the product is and how it looks.** Once, at the start: you correct one page and approve one
+  sample screen. Every feature starts from them, so you aren't asked again and screens look alike.
 - **Doubts that matter.** In the normal path the agent asks before building only when a wrong
   guess would be expensive or hard to undo: one message, with its proposals and the
   alternatives. Small doubts it decides itself and tells you at the end.
@@ -71,8 +73,9 @@ The agent tells you what else your project needs, and asks about hosting the fir
 1. Click **Use this template → Create a new repository** at the top of this page.
 2. Open your new repository in Claude Code: on the web at [claude.ai/code](https://claude.ai/code),
    or on your computer (`git clone <its address>` and open that folder).
-3. Type `/setup`. It asks you a few questions (your language, whether you program, what the
-   project is) and configures the rest.
+3. Type `/setup`. It asks your language and whether you program, what you want to build and which apps
+   you like. Then it writes one page with the product for you to correct, and shows you a sample
+   screen before anything is built.
 4. Ask for the first thing you want, in your own words.
 
 **Already have a project?** Open it in Claude Code and ask: _"Copy the files of
@@ -132,7 +135,7 @@ When a wrong guess would be expensive, it asks first, once:
 ├── CLAUDE.md                  ← your language, your level and how the path is chosen
 ├── AGENTS.md                  ← the rules: hard rules, high-risk areas, your corrections
 ├── ARCHITECTURE.md            ← how the system works
-├── DESIGN.md                  ← how it looks (written with the first feature that has screens)
+├── DESIGN.md                  ← how it looks (written by `/setup` from the apps you like)
 ├── .env.example               ← names of the secret settings, never their values
 ├── .claude/                   ← commands, reviewer, tests hook and permissions (see the table)
 ├── docs/                      ← status, business rules, decisions, providers, runbooks
@@ -145,7 +148,7 @@ When a wrong guess would be expensive, it asks first, once:
 | Piece | File | What it does |
 |---|---|---|
 | Rules for the agent | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | How to talk to you, how to choose the path, the hard rules, the high-risk areas, how screens are made and your corrections. |
-| `/setup` | [`setup.md`](.claude/commands/setup.md) | Once per project: asks your language, your level and what the project is, and configures the rest. |
+| `/setup` | [`setup.md`](.claude/commands/setup.md) | Once per project: asks your language, your level, what the product is and which apps you like. Leaves one page with the product, the look with a sample screen, and the rest configured. |
 | `/tweak` | [`tweak.md`](.claude/commands/tweak.md) | A small adjustment without a spec: checks that it really is small, changes it and runs all the checks. |
 | `/feature` | [`feature.md`](.claude/commands/feature.md) | The default: a short spec, build with tests, a look at the real screen and one independent review. |
 | `/spec` | [`spec.md`](.claude/commands/spec.md) | For high-risk or complex features: proposes every decision in one list, or starts from notes you already have, and writes a spec for you to approve. |

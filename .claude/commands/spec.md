@@ -10,7 +10,8 @@ sets them), the project hasn't been set up: tell me in one sentence, follow
 Read AGENTS.md, ARCHITECTURE.md, docs/business.md, docs/providers/ and the ADRs in docs/adr/.
 If "Stack" in AGENTS.md is still _TODO_ (a new project with no code yet), the stack is one
 more decision of this interview: include it in the solution directions, with its trade-offs
-in plain words, and write my choice in the spec's technical notes. The first `/build` writes
+in plain words, with the library of components `DESIGN.md` names if there are screens, and write my
+choice in the spec's technical notes. The first `/build` writes
 it into AGENTS.md.
 
 If I typed this command for something that fits a lighter path (CLAUDE.md → Choosing the path),

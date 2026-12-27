@@ -20,7 +20,7 @@ only, or real). Link ARCHITECTURE.md for how it works and docs/adr/ for why._
 | Durable product and architecture decisions | `docs/adr/` |
 | Product, actors, business rules, glossary | `docs/business.md` |
 | What's done, configuration, pending work | `docs/status.md` |
-| Visual design: colors, type, spacing, components, patterns | `DESIGN.md` (written with the first feature that has screens) |
+| Visual design: colors, type, spacing, components, patterns | `DESIGN.md` (written by `/setup`, or with the first feature that has screens) |
 | One file per external provider or service | `docs/providers/` |
 | What to do when something breaks | `docs/runbooks/` |
 | Feature specs, build plans and build decisions | `specs/NNN-name/` (`spec.md`; `tasks.md` and `decisions.md` when needed) |
@@ -77,9 +77,11 @@ _TODO: add the ones of this product, one line each._
 
 For any change a person can see:
 1. **Before:** say in one line what the person comes to do and which action is the main one. Look
-   at the neighbouring screens and `DESIGN.md`, and reuse their components and patterns. If
-   `DESIGN.md` doesn't exist, write one page from what the app already uses (in a new project,
-   from the owner's references) and improve it as features need it.
+   at the neighbouring screens and `DESIGN.md`, and reuse their components and patterns. **Before
+   making a component**, look for it in the project and then in the library `DESIGN.md` names. Only
+   if it is in neither, make it, and add it to `DESIGN.md` so the next screen finds it. If
+   `DESIGN.md` doesn't exist, write one page from what the app already uses (in a new project, as
+   in `.claude/commands/setup.md` → How it looks) and improve it as features need it.
 2. **A kind of screen or interaction the app doesn't have and people don't know from other apps:**
    show it to the owner before building all of it, first as a sketch. Build it with the project's
    real components and sample data, then connect it; don't make a throwaway page. If there is no
