@@ -13,17 +13,21 @@ is turned off. Its state is the **Turbo** line in CLAUDE.md, one of three:
 
 Only I turn it on or off. Never do it, or suggest it, to get past a failing test or a review.
 
-## Turn it on (`/turbo`, "turbo mode")
-1. If `.build-active` exists, a feature is half built: tell me, and ask whether to finish it first.
-2. If there are uncommitted changes, show them to me and ask whether to commit them. Never discard them.
-3. On `main`, create the branch `build/turbo`. Otherwise stay on the current one.
-4. Change the line to `on, unreviewed since <commit>`, with the current commit. If it already named
-   one, keep that one: what came after it was never reviewed. Commit.
-5. Tell me in one or two sentences what is skipped, and that `/turbo off` brings it back.
+**Never on `main`**, in any of the three moments below: if you are on it, first create a branch with a
+free name (`build/turbo`, `build/turbo-2`…) and go on there. Only `/deploy` changes `main`.
 
-A project without code or without `/setup` can start here. Choose the simplest stack that runs with
-one command and refreshes the screen by itself, say which in one line, and fill in Stack and Commands
-in AGENTS.md.
+## Turn it on (`/turbo`, "turbo mode")
+1. If `.build-active` exists, or this branch brings a spec that isn't "Status: done", a feature is half
+   built: tell me, and ask whether to finish it first. If I say no, delete the marker (`rm -f .build-active`).
+2. If there are uncommitted changes, show them to me and ask whether to commit them. Never discard them.
+3. Change the line to `on, unreviewed since <commit>`. If it already named a commit, keep that one: what
+   came after it was never reviewed. If not, it is the current commit or, when step 1 found a half-built
+   feature, the point where the branch left `main` (`git merge-base main HEAD`). Commit.
+4. Tell me in one or two sentences what is skipped, and that `/turbo off` brings it back.
+
+A project without code or without `/setup` can start here, with `git init` and a first commit if it has
+none. Choose the simplest stack that runs with one command and refreshes the screen by itself, say
+which in one line, and fill in Stack and Commands in AGENTS.md.
 
 ## While it's on
 This replaces the paths of CLAUDE.md, for each request:
@@ -35,8 +39,8 @@ This replaces the paths of CLAUDE.md, for each request:
    them only when the main path changes.
 4. Look at the changed screen once in the running app. Leave the app running.
 5. **Commit each change that works, on its own.** That is the way back: to undo one, `git revert` it.
-   If a change fails twice, stop insisting: put back the files you touched as they were in the last
-   commit, tell me, and propose a simpler way.
+   If a change fails twice, stop insisting: undo your own edits since the last commit, tell me, and
+   propose a simpler way. Changes in those files that aren't yours stay as they are.
 6. Start every answer with "Turbo on" in the owner language. Then, in three lines at most: what I can
    try now, and what you assumed.
 
@@ -44,7 +48,8 @@ Skipped until it's turned off: the spec, the other documents, the time estimate 
 check and the `refuter`.
 
 **Never skipped:** the Hard rules of AGENTS.md. And a change to a high-risk area goes by its normal
-path, turbo or not, when it touches real data, real people, real money or a live service. With made-up
+path, turbo or not, when it touches real data, real people, real money or a live service; but on the
+current branch, not on a new one from `main`, which wouldn't have what was built in turbo. With made-up
 data, build it and tell me it is one of the things to review.
 
 ## Turn it off (`/turbo off`, "turn turbo off")
