@@ -42,7 +42,7 @@ This replaces the paths of CLAUDE.md, for each request:
    If a change fails twice, stop insisting: undo your own edits since the last commit, tell me, and
    propose a simpler way. Changes in those files that aren't yours stay as they are.
 6. Start every answer with "Turbo on" in the owner language. Then, in three lines at most: what I can
-   try now, and what you assumed.
+   try now, and what you assumed. Where the change is, only if I ask.
 
 Skipped until it's turned off: the spec, the other documents, the time estimate and `Times:`, the full
 check and the `refuter`.
@@ -62,6 +62,6 @@ data, build it and tell me it is one of the things to review.
    If the project has no Check yet, set it up (AGENTS.md → Commands, `.claude/test-command`).
 4. Check it as in `.claude/commands/feature.md` → Check, with everything since that commit as the
    range. Tell the `refuter` it was built in turbo, and which high-risk areas it touched.
-5. Only when the check passes and the review has no FIX left, change the line to `off`, commit and push
-   the branch. If something is left, the line stays as it is.
+5. Only when the check passes and the review has no FIX left, change the line to `off`, set the
+   spec to "Status: done", commit and push the branch. If something is left, the line stays as it is.
 6. Tell me what was found, what was fixed and what I can try.
