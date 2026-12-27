@@ -37,9 +37,12 @@ ignore="$root/.claude/check-ignore"
 fingerprint() (
   # Files that git was told not to look at could change without being seen here.
   git -C "$root" ls-files -v | grep -q '^[a-zS]' && exit 1
+  # Of a repository inside this one git only keeps the commit, not what was changed in it.
+  git -C "$root" ls-files -s | grep -q '^160000' && exit 1
   index=$(mktemp) || exit 1
   trap 'rm -f "$index" "$index.lock"' EXIT
-  cp "$(git rev-parse --git-path index)" "$index" 2>/dev/null || rm -f "$index"
+  # With its date (-p): git needs it to notice a change made in the same second as the last commit.
+  cp -p "$(git rev-parse --git-path index)" "$index" 2>/dev/null || rm -f "$index"
   export GIT_INDEX_FILE="$index"
   git -C "$root" add -A 2>/dev/null || exit 1
   if [ -f "$ignore" ]; then
@@ -100,10 +103,13 @@ if [ "$waited" -gt 0 ]; then
   already_passed && exit 0
 fi
 
-# Without the turn's file (9), so that a program the check leaves running doesn't keep the turn.
-"$@" <&0 9>&- &
+# Without the turn's file (9), so that a program the check leaves running doesn't keep the turn. In a
+# group of its own (set -m), so that stopping this stops everything the check started.
+set -m
+"$@" </dev/null 9>&- &
 child=$!
-trap 'kill "$child" 2>/dev/null; wait "$child" 2>/dev/null; exit 143' TERM INT HUP
+set +m
+trap 'kill -- "-$child" 2>/dev/null; wait "$child" 2>/dev/null; exit 143' TERM INT HUP
 wait "$child"
 result=$?
 

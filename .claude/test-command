@@ -1,4 +1,5 @@
 # The project's check (AGENTS.md → Commands), on the first non-comment line, word for word the same: what
-# already passed isn't run again. The Stop hook runs it while .build-active exists. The wait is short, so
-# the hook ends before its own time limit. Example:
+# already passed isn't run again. The Stop hook runs it while .build-active exists. The wait and
+# the check together have to take less than 10 minutes, the hook's own limit: past it, it no longer
+# stops anything. Example, for a check of up to 5 minutes:
 # RUN_CHECK_WAIT=240 bash .claude/scripts/run-check.sh npm run check

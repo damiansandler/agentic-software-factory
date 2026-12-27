@@ -12,7 +12,14 @@ if [ -z "$cmd" ]; then
   exit 2
 fi
 
-if ! out=$(bash -c "$cmd" 2>&1); then
+out=$(bash -c "$cmd" 2>&1)
+result=$?
+if [ "$result" -eq 75 ]; then
+  echo "The check didn't run: another chat has the turn ($cmd). Don't finish yet; run it again:" >&2
+  echo "$out" | tail -n 5 >&2
+  exit 2
+fi
+if [ "$result" -ne 0 ]; then
   echo "Tests are failing ($cmd). Don't finish yet; fix the cause:" >&2
   echo "$out" | tail -n 30 >&2
   exit 2

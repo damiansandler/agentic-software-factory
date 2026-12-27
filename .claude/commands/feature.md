@@ -58,8 +58,8 @@ If none is true, don't ask for permission: build it, and tell me the small assum
    commit range, that the check is running, and the risks you know of. Don't change any file until
    both have finished.
 2. Fix together what either of them found, with a test for each failure, and commit.
-3. If the verdict was FIX, ALWAYS have the fixes reviewed, at the same time as the check: a new
-   `refuter` with `model: sonnet`, the failures it has to see closed, the commits that fix them and
+3. If the verdict was FIX, or making the check pass changed anything other than tests and documents,
+   ALWAYS have the fixes reviewed, at the same time as the check: a new `refuter` with `model: sonnet`, the failures it has to see closed, the commits that fix them and
    nothing else. Leave out `model` when a fix touches a high-risk area or is as big as a feature.
    At most three reviews. If the third still says FIX, find the root cause as in `/debug` and tell
    me what is left.

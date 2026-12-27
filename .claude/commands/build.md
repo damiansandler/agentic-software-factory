@@ -18,8 +18,9 @@ Talk to me in the owner language and at the owner profile (CLAUDE.md). Write eve
   prompt. One entry per command (for example `Bash(npm test:*)`, `Bash(npm run lint:*)`).
   Never allow a whole tool that can run anything (`npx:*`, `npm:*`, `npm run:*`, `node:*`,
   `python:*`…), nor commands that install, publish, deploy or change data. Never touch the
-  `deny` list. Skip this if AGENTS.md → Commands says to always ask; if I refuse the change,
-  go on without it.
+  `deny` list. The check is allowed only with its whole command after `run-check.sh`, never
+  `run-check.sh:*`, which can run anything. Skip this if AGENTS.md → Commands says to always ask;
+  if I refuse the change, go on without it.
 - Turn on the build marker: `touch .build-active`. While it exists, you
   can't finish with failing tests.
 

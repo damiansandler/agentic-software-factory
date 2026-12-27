@@ -37,6 +37,16 @@ echo changed >specs/001-a/data.json; check sh -c "$run"; ok 'one beside it does'
 touch -t 202001010000 .git/run-check/passed/*; check sh -c "$run"; ok 'an old pass no longer counts' "$(runs)" 7
 git update-index --assume-unchanged code.txt; check sh -c "$run"; check sh -c "$run"; ok 'with files hidden from git it always runs' "$(runs)" 9
 
+fresh second; LOG=$log
+now=$(date +%s); while [ "$(date +%s)" = "$now" ]; do :; done
+echo bbb >code.txt; git commit -qam b; echo ccc >code.txt
+sleep 1.1; git -C "$dir-other" merge -q --ff-only main; (cd "$dir-other" && check grep -q bbb code.txt)
+check grep -q bbb code.txt; ok 'a change of the same size in the same second is seen' "$?" 1
+
+fresh inside; LOG=$log
+git init -q sub; (cd sub && git config user.email t@example.com && git config user.name t && echo a >a && git add a && git commit -qm a)
+git add sub 2>/dev/null; check sh -c "$run"; check sh -c "$run"; ok 'with a repository inside it always runs' "$(runs)" 2
+
 fresh fail; LOG=$log
 check sh -c "$run; exit 3"; ok 'the exit code is the one of the check' "$?" 3
 check sh -c "$run; exit 3"; ok 'what failed runs again' "$(runs)" 2
@@ -63,6 +73,11 @@ fresh stop; LOG=$log
 bash "$script" sh -c 'echo $$ >>$LOG; exec sleep 30' 2>>"$base/err" & holder=$!; until_true '[ -s "$log" ]'
 kill "$holder"; { wait "$holder"; } 2>/dev/null; ok 'stopped: it is not a pass' "$?" 143
 ok 'and the check stops with it' "$(kill -0 "$(head -1 "$log")" 2>/dev/null && echo alive || echo gone)" gone
+
+fresh chain; LOG=$log
+bash "$script" sh -c 'sh -c "echo \$\$ >>\$LOG; sleep 30; true" && true' 2>>"$base/err" & holder=$!; until_true '[ -s "$log" ]'
+kill "$holder"; { wait "$holder"; } 2>/dev/null; sleep 0.3
+ok 'also what the check had started' "$(kill -0 "$(head -1 "$log")" 2>/dev/null && echo alive || echo gone)" gone
 
 fresh left; LOG=$log
 check sh -c 'sleep 20 >/dev/null 2>&1 & echo $! >>$LOG'; echo c >code.txt
