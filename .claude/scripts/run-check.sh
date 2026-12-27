@@ -37,14 +37,14 @@ ignore="$root/.claude/check-ignore"
 fingerprint() (
   # Files that git was told not to look at could change without being seen here.
   git -C "$root" ls-files -v | grep -q '^[a-zS]' && exit 1
-  # Of a repository inside this one git only keeps the commit, not what was changed in it.
-  git -C "$root" ls-files -s | grep -q '^160000' && exit 1
   index=$(mktemp) || exit 1
   trap 'rm -f "$index" "$index.lock"' EXIT
   # With its date (-p): git needs it to notice a change made in the same second as the last commit.
   cp -p "$(git rev-parse --git-path index)" "$index" 2>/dev/null || rm -f "$index"
   export GIT_INDEX_FILE="$index"
   git -C "$root" add -A 2>/dev/null || exit 1
+  # Of a repository inside this one git only keeps the commit, not what was changed in it.
+  git -C "$root" ls-files -s | grep -q '^160000' && exit 1
   if [ -f "$ignore" ]; then
     while IFS= read -r path || [ -n "$path" ]; do
       case "$path" in '' | '#'*) continue ;; esac

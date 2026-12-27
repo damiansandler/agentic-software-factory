@@ -47,6 +47,10 @@ fresh inside; LOG=$log
 git init -q sub; (cd sub && git config user.email t@example.com && git config user.name t && echo a >a && git add a && git commit -qm a)
 git add sub 2>/dev/null; check sh -c "$run"; check sh -c "$run"; ok 'with a repository inside it always runs' "$(runs)" 2
 
+fresh unadded; LOG=$log
+git init -q sub; (cd sub && git config user.email t@example.com && git config user.name t && echo good >a && git add a && git commit -qm a)
+check grep -q good sub/a; echo bad >sub/a; check grep -q good sub/a; ok 'also when that repository was never added' "$?" 1
+
 fresh fail; LOG=$log
 check sh -c "$run; exit 3"; ok 'the exit code is the one of the check' "$?" 3
 check sh -c "$run; exit 3"; ok 'what failed runs again' "$(runs)" 2
