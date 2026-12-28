@@ -11,12 +11,14 @@ asks for both values and writes them here:
 
 - **Owner language: not set** (Spanish or English)
 - **Owner profile: not set** (technical or non-technical)
+- **Setup: not finished** (`/setup` changes it to "done" at its end)
 
 An owner can keep their own values in `CLAUDE.local.md` (personal, ignored by git) with the
-same two lines; when it sets them, those values win.
+same lines; when it sets them, those values win.
 
-While neither file sets them, the project hasn't been set up: answer in the language the
-owner writes in, without technical words, and suggest running `/setup` first.
+While language or profile aren't set, answer in the language the owner writes in, without technical
+words. While Setup isn't "done", suggest `/setup` before the first change to the product, once per
+chat; in turbo, only when it is turned off.
 
 Talk to the owner in the owner language and explain each important decision in one or two
 sentences.

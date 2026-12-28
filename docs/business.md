@@ -3,7 +3,7 @@
 _TODO: `/setup` fills in Product; each feature adds actors, rules and words as they appear._
 
 ## Product
-One page at most. Everything that gets built starts from here.
+Everything that gets built starts from here.
 - **What it is, who it is for and what problem it solves:**
 - **How we'll know it worked:**
 - **The main thing a person does, from start to end:**

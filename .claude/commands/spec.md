@@ -3,11 +3,11 @@ description: Define a high-risk or complex feature with the owner and write its 
 ---
 Talk to me in the owner language and at the owner profile (CLAUDE.md).
 
-If the owner language and profile are still "not set" (neither CLAUDE.md nor CLAUDE.local.md
-sets them), the project hasn't been set up: tell me in one sentence, follow
+If "Setup" isn't "done" (in CLAUDE.md or CLAUDE.local.md), tell me in one sentence, follow
 `.claude/commands/setup.md` first, then continue here.
 
-Read AGENTS.md, ARCHITECTURE.md, docs/business.md, docs/providers/ and the ADRs in docs/adr/.
+Read AGENTS.md, ARCHITECTURE.md, docs/business.md (don't ask me again what Product settles),
+docs/providers/ and the ADRs in docs/adr/.
 If "Stack" in AGENTS.md is still _TODO_ (a new project with no code yet), the stack is one
 more decision of this interview: include it in the solution directions, with its trade-offs
 in plain words, with the library of components `DESIGN.md` names if there are screens, and write my

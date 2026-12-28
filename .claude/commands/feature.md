@@ -47,7 +47,7 @@ If none is true, don't ask for permission: build it, and tell me the small assum
    what is out of scope. If it writes data, the edge cases include a save that fails halfway, the
    same request twice and two people at the same time. No `tasks.md`; add `decisions.md` only for
    a ruling worth keeping.
-3. If it has screens, follow AGENTS.md → Screens. If the project has no `DESIGN.md`, write it now.
+3. If it has screens, follow AGENTS.md → Screens.
 4. Build it yourself, without subagents. For each criterion a test can check, write the test
    first and see it fail. While you work, run only the tests of what you touched. If a
    criterion can't be met as written, mark it ⚠️ with the reason; never reword it silently.

@@ -80,6 +80,8 @@ For any change a person can see:
    at the neighbouring screens and `DESIGN.md`, and reuse their components and patterns. **Before
    making a component**, look for it in the project and then in the library `DESIGN.md` names. Only
    if it is in neither, make it, and add it to `DESIGN.md` so the next screen finds it. If
+   `DESIGN.md` names a sample screen, start from it: the change that builds that screen for real
+   deletes the file and its mention. If
    `DESIGN.md` doesn't exist, write one page from what the app already uses (in a new project, as
    in `.claude/commands/setup.md` → How it looks) and improve it as features need it.
 2. **A kind of screen or interaction the app doesn't have and people don't know from other apps:**
