@@ -17,7 +17,7 @@ An owner can keep their own values in `CLAUDE.local.md` (personal, ignored by gi
 same lines; when it sets them, those values win.
 
 While language or profile aren't set, answer in the language the owner writes in, without technical
-words. While Setup isn't "done", suggest `/setup` before the first change to the product, once per
+words. While Setup says "not finished", suggest `/setup` before the first change to the product, once per
 chat; in turbo, only when it is turned off.
 
 Talk to the owner in the owner language and explain each important decision in one or two

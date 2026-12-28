@@ -51,9 +51,9 @@ with what they say. From it, fill in the name, "Project in one paragraph", "High
 product's own lines) and Screens → Reference apps in AGENTS.md.
 
 ## 4. How it looks
-Skip this step if the product has no screens. **If the project already has screens**, write
-`DESIGN.md` from what they use, with their library of components, unless it has one already. Change
-nothing in the screens, and go on to step 5.
+Skip this step if the product has no screens. **If the project already has screens**, change nothing
+in them. If it has no `DESIGN.md`, write it from what they use, library of components included. Then
+go on to step 5.
 
 **In a new project**, write `DESIGN.md`, one page: colors and what each is for, type, spacing,
 shapes, and which component is used for what. Take it from, in this order:
@@ -116,8 +116,8 @@ the "Where to read more" section to it.
 
 ## 7. The license
 LICENSE is the factory's MIT license, in the factory author's name. For a private project, remove
-it. For an open one, keep MIT with the owner's name, or the license they want. If they haven't said
-which, in a project that already existed, ask.
+it. For an open one, keep MIT with the owner's name, or the license they want. If you don't know whether it is
+private or open, or which license they want in a project that already existed, ask.
 
 ## 8. Finish
 Change the line in CLAUDE.md to "Setup: done". Commit the setup on the current branch (`chore: set

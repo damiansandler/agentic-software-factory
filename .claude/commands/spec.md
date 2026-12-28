@@ -3,7 +3,7 @@ description: Define a high-risk or complex feature with the owner and write its 
 ---
 Talk to me in the owner language and at the owner profile (CLAUDE.md).
 
-If "Setup" isn't "done" (in CLAUDE.md or CLAUDE.local.md), tell me in one sentence, follow
+If "Setup" says "not finished" (CLAUDE.md, unless CLAUDE.local.md says "done"), tell me in one sentence, follow
 `.claude/commands/setup.md` first, then continue here.
 
 Read AGENTS.md, ARCHITECTURE.md, docs/business.md (don't ask me again what Product settles),
