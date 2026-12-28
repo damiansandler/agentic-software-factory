@@ -31,12 +31,11 @@ If any is false, tell me which one in a sentence and continue on the path it bel
    or look I asked to change, update only that expectation and tell me; never weaken it.
 4. Make the smallest change that does it. Don't improve anything else along the way: if you see
    something worth fixing, mention it at the end.
-5. Run the full check from AGENTS.md → Commands. If something fails, fix its cause; if it was
+5. If a document describes what you changed, update it. Run the full check from AGENTS.md → Commands. If something fails, fix its cause; if it was
    already failing before your change, tell me instead.
 6. Review your own diff against the hard rules in AGENTS.md. The `refuter` doesn't run here:
    if you feel the change needs it, it isn't a tweak.
-7. If a document describes what you changed, update it.
-8. One commit (Conventional Commits), with the test if there is one, and push the branch:
+7. One commit (Conventional Commits), with the test if there is one, and push the branch:
    `git push -u origin <branch>`. Don't merge into `main`: that's `/deploy`.
 
 End with two or three sentences: what changed, what I can try now, and that it gets published

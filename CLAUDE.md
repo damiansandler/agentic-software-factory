@@ -11,12 +11,14 @@ asks for both values and writes them here:
 
 - **Owner language: not set** (Spanish or English)
 - **Owner profile: not set** (technical or non-technical)
+- **Setup: not finished** (`/setup` changes it to "done" at its end)
 
 An owner can keep their own values in `CLAUDE.local.md` (personal, ignored by git) with the
-same two lines; when it sets them, those values win.
+same lines; when it sets them, those values win.
 
-While neither file sets them, the project hasn't been set up: answer in the language the
-owner writes in, without technical words, and suggest running `/setup` first.
+While language or profile aren't set, answer in the language the owner writes in, without technical
+words. While Setup says "not finished", suggest `/setup` before the first change to the product, once per
+chat; in turbo, only when it is turned off.
 
 Talk to the owner in the owner language and explain each important decision in one or two
 sentences.
@@ -49,11 +51,29 @@ read its file and follow it. Don't ask the owner to type a command or to approve
   once per project.
 - A question gets an answer, not a build.
 
+**Turbo: off**
+
+Turbo is for when there is little time. While that line says `on`, every request that changes the
+product follows `.claude/commands/turbo.md` instead of the table, and of the estimate and the times
+below. Only the owner turns it on (`/turbo`, "turbo mode") or off (`/turbo off`): read that file to do
+it. If the line says `unreviewed`, say so when the owner wants to publish or to use the product for real.
+
 Whatever the path:
 - **A correction is made once.** When the owner corrects something that would also apply
   elsewhere ("show progress while a file loads"), add it in the same change as a one-line rule to
   AGENTS.md → "The owner's rules", and look for other places that already break it.
-- **End with what the owner can try now**, in concrete steps that work in the app as it is today.
+- **Say how long it will take** before starting to build, from the `Times:` of similar specs in
+  `specs/` (with none, say it's a guess). If it goes over, say so without being asked, with the
+  reason and the new estimate. The same when a chat waits: for its turn to run the check, or for a
+  permission.
+- **End with what the owner can try now**, in concrete steps that work in the app as it is today,
+  and with **where the change is**, always the three: saved on GitHub, in the main version, in the
+  app the owner opens (and what to do to see it, such as restarting it). Look; don't assume.
+- **Close each feature with its times.** Keep one line in its `spec.md`, with the real times (run
+  `date`): `Times: asked … · approved … · ready … · published … · rounds: N · slowed by: …`. A
+  round is each time the owner asked for changes to something shown. If something slowed it or had
+  to be done twice, propose **one** change to the way of working, in a sentence; the owner decides.
+  Prefer changing or removing a rule to adding one. If nothing did, say nothing.
 - When a feature is finished and the owner starts an unrelated one, suggest a new chat in one line.
 
 The `refuter` subagent (`.claude/agents/refuter.md`) reviews finished features, and each

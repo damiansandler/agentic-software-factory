@@ -1,0 +1,5 @@
+# Files that no test, lint or build reads: changing only these doesn't make the check run again.
+# One pattern per line (docs/**/*.md is every .md under docs/). When in doubt, leave it out: the
+# check runs once more. If a test starts reading one of these, take its line out.
+specs/**/spec.md
+docs/status.md

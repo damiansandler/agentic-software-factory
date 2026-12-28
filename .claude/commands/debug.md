@@ -18,7 +18,7 @@ that doesn't behave the way its spec in specs/ says). Follow this order:
 5. First write a test that fails because of that cause, then fix the cause.
    The regression test is criterion 1 of every fix.
 6. Blast radius: look for the same pattern elsewhere before calling the fix
-   done, and run all the tests.
+   done, and run the tests of what you touched.
 7. Work on a `build/<short-name>` branch (or the current one, if the error comes from its work),
    run the full check from AGENTS.md → Commands, commit the test and the fix together and push the
    branch. Don't merge: that's `/deploy`. A fix that only restores the expected behavior, proven

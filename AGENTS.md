@@ -20,7 +20,7 @@ only, or real). Link ARCHITECTURE.md for how it works and docs/adr/ for why._
 | Durable product and architecture decisions | `docs/adr/` |
 | Product, actors, business rules, glossary | `docs/business.md` |
 | What's done, configuration, pending work | `docs/status.md` |
-| Visual design: colors, type, spacing, components, patterns | `DESIGN.md` (written with the first feature that has screens) |
+| Visual design: colors, type, spacing, components, patterns | `DESIGN.md` (written by `/setup`, or with the first feature that has screens) |
 | One file per external provider or service | `docs/providers/` |
 | What to do when something breaks | `docs/runbooks/` |
 | Feature specs, build plans and build decisions | `specs/NNN-name/` (`spec.md`; `tasks.md` and `decisions.md` when needed) |
@@ -32,8 +32,9 @@ _TODO: languages, frameworks, database, test runner, and where code lives._
 _TODO: fill in the real commands._
 - Start locally: `…`
 - Tests: `…` · Lint: `…` · Build: `…`
-- **Check** (everything that must pass before calling something done): `…`
-- The test command used by the Stop hook goes, alone, in `.claude/test-command`.
+- **Check** (everything that must pass before calling something done):
+  `bash .claude/scripts/run-check.sh …`
+- The Stop hook runs that same check: it goes, alone, in `.claude/test-command`.
 
 ## Publishing
 _TODO: used by `/deploy`._
@@ -72,16 +73,26 @@ Adding a column, an endpoint or a business rule isn't high-risk by itself.
 _TODO: add the ones of this product, one line each._
 
 ## Screens
+**Reference apps:** _TODO: the apps its users already know, from `/setup`._
+
 For any change a person can see:
 1. **Before:** say in one line what the person comes to do and which action is the main one. Look
-   at the neighbouring screens and `DESIGN.md`, and reuse their components and patterns. If
-   `DESIGN.md` doesn't exist, write one page from what the app already uses (in a new project,
-   from the owner's references) and improve it as features need it.
+   at the neighbouring screens and `DESIGN.md`, and reuse their components and patterns. **Before
+   making a component**, look for it in the project and then in the library `DESIGN.md` names. Only
+   if it is in neither, make it, and add it to `DESIGN.md` so the next screen finds it. If
+   `DESIGN.md` names a sample screen, start from it: the change that builds that screen for real
+   deletes the file and its mention. If
+   `DESIGN.md` doesn't exist, write one page from what the app already uses (in a new project, as
+   in `.claude/commands/setup.md` → How it looks) and improve it as features need it.
 2. **A kind of screen or interaction the app doesn't have and people don't know from other apps:**
    show it to the owner before building all of it, first as a sketch. Build it with the project's
    real components and sample data, then connect it; don't make a throwaway page. If there is no
    app to build it in yet, or there are alternatives to compare, a throwaway HTML prototype is
-   fine.
+   fine. **Before showing a prototype, try it yourself** as an impatient person who isn't technical
+   and sees it for the first time: go through the main task to its end, with one row and with many,
+   and look for what the reference apps have and this lacks (choosing several, filters that say what
+   they hold, states with a clear name, a way back, undo). Fix what stops that person, once, and tell
+   the owner in one line what you fixed.
 3. **Every state:** empty, loading, error, success and a lot of data. Anything that takes more
    than a second shows that it's working, and how far along it is when that can be known.
 4. **Before calling it done:** open the real app in a browser and go through the main action to
@@ -105,6 +116,11 @@ _None yet. One line each, as they appear._
   against a real sandbox are kept apart and run only on demand.
 - Async tests poll until the condition holds; never a single read or a fixed wait.
 - Tests never touch the development data.
+- The whole suite runs only through the Check (Commands): it waits for its turn if another chat is
+  running it, and says so when this same code already passed, which counts as passing. While
+  building, run only the test files of what you touched. If it exits with 75 it didn't run: run it
+  again, never call it passed. A test that fails only when the computer is busy is still a failure
+  to explain, not to ignore.
 - Never weaken, skip or delete a test to make it pass.
 
 ## Domain rules
@@ -124,6 +140,9 @@ _TODO: rules not met yet, so they aren't flagged as new failures. Remove each on
 - If a document that describes the system disagrees with the code, the code wins: fix the
   document. If the code disagrees with an approved spec, that's a bug or a change of
   requirements: investigate, then fix the code or update the spec with the owner's approval.
+- **A step that only reads never waits for the owner.** Keep it in a command of its own, apart from
+  anything that may ask for permission, and without naming any env file in it (`.env.example` is
+  opened with the Read tool). One command that mixes both stops the whole chat until the owner sees it.
 - Git: work on a `build/<name>` branch; don't merge into `main` unless asked (`/deploy` does
   it). Conventional Commits (`feat:`, `fix:`, `docs:`…), one per logical step, with the test
   and its code together. Never force push.

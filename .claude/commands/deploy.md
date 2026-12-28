@@ -15,9 +15,17 @@ _TODO_, fill it in with me first.
   in with a merge (never rebase or force push) and resolve conflicts only if they are
   trivial; otherwise stop and ask me.
 
+- If the Turbo line in CLAUDE.md says `unreviewed`, tell me that what was built in turbo has not been
+  reviewed, and ask whether to review it first (`/turbo off`) or publish it as it is. If I publish it as
+  it is, set the line to `off, unreviewed since <commit>` first, commit, and tell me turbo is off.
+- In every merge, if either side of the Turbo line says `unreviewed`, the result says it too, with the
+  older commit, unless the review covered everything being merged. Git may join them without asking.
+
 ## 2. Verify
-Run the full check from AGENTS.md → Commands (typecheck, lint, tests, build, whatever the
-project has), in that order, and stop if anything fails (show me the error).
+If the spec of what is being published has a `Times:` line, write when it is published and commit
+it now. Run the full check from AGENTS.md → Commands (typecheck, lint, tests, build, whatever the
+project has), and stop if anything fails (show me the error). If it answers that this same code
+already passed, that is enough: don't force it to run again.
 
 ## 3. Check for secrets
 Verify that no commit about to be pushed contains the value of any secret variable listed
